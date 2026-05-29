@@ -1,0 +1,15 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="Current" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <LocalDebuggerWorkingDirectory>F:\FOLK SOLYANKA\bins</LocalDebuggerWorkingDirectory>
+    <DebuggerFlavor>WindowsLocalDebugger</DebuggerFlavor>
+    <LocalDebuggerCommandArguments>-center_screen</LocalDebuggerCommandArguments>
+    <LocalDebuggerCommandArgumentsHistory>start bins\xrEngine.exe -dedicated -i -start server(fork_solyanka/rp/hname=Folk_solyanka_MMOFPS/public=1/portsv=5446/portgs=5445)|-no_center_screen|-center_screen|</LocalDebuggerCommandArgumentsHistory>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release_DedNoHwid|x64'">
+    <LocalDebuggerCommandArguments>-dedicated -i -start server(fork_solyanka/rp/hname=Folk_solyanka_MMOFPS/public=1/portsv=5446/portgs=5445) client(localhost)</LocalDebuggerCommandArguments>
+    <LocalDebuggerWorkingDirectory>F:\FOLK SOLYANKA\bins</LocalDebuggerWorkingDirectory>
+    <DebuggerFlavor>WindowsLocalDebugger</DebuggerFlavor>
+    <LocalDebuggerCommandArgumentsHistory>-dedicated -i -start server(fork_solyanka/rp/hname=Folk_solyanka_MMOFPS/public=1/portsv=5446/portgs=5445) -fsltx fsgame_dedicated.ltx|-dedicated -i -start server(fork_solyanka/rp/hname=Folk_solyanka_MMOFPS/public=1/portsv=5446/portgs=5445)|-dedicated -i -start server(fork_solyanka/rp/hname=Folk_solyanka_MMOFPS/public=1/portsv=5446/portgs=5445) client(localhost)|</LocalDebuggerCommandArgumentsHistory>
+  </PropertyGroup>
+</Project>

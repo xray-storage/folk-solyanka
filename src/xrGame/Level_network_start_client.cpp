@@ -1,0 +1,255 @@
+#include "stdafx.h"
+//#include "PHdynamicdata.h"
+//#include "Physics.h"
+#include "level.h"
+#include "../xrEngine/x_ray.h"
+#include "../xrEngine/igame_persistent.h"
+
+#include "ai_space.h"
+#include "game_cl_base.h"
+#include "NET_Queue.h"
+#include "hudmanager.h"
+#include "../xrphysics/iphworld.h"
+#include "phcommander.h"
+#include "physics_game.h"
+#include "string_table.h"
+
+extern	pureFrame*				g_pNetProcessor;
+
+BOOL CLevel::net_Start_client	( LPCSTR options )
+{
+	return FALSE;
+}
+
+bool	CLevel::net_start_client1				()
+{
+	pApp->LoadBegin	();
+	// name_of_server
+	string64					name_of_server = "";
+
+	if (strchr(*m_caClientOptions, '/'))
+		strncpy_s(name_of_server, *m_caClientOptions, strchr(*m_caClientOptions, '/')-*m_caClientOptions);
+
+	if (strchr(name_of_server,'/'))
+		*strchr(name_of_server,'/') = 0;
+
+	// Startup client
+	string256	temp;
+	xr_sprintf	(temp, "%s %s", CStringTable().translate("st_client_connecting_to").c_str(), name_of_server);
+
+	g_pGamePersistent->LoadTitle				(temp);
+	return true;
+}
+
+#include "xrServer.h"
+
+bool	CLevel::net_start_client2				()
+{
+	OPTICK_EVENT("net_start_client2");
+
+	if(Server)
+	{
+		Server->create_direct_client();
+
+		//offline account creation
+		m_bConnectResultReceived = false;
+		while (!m_bConnectResultReceived)
+		{ 
+			ClientReceive	();
+			Server->Update	();
+		}
+
+		isServerClient		= TRUE;
+
+		net_Disconnected	= FALSE;
+		net_Syncronised		= TRUE;
+		net_TimeDelta = 0;
+		m_bConnectResult = true;
+		connected_to_server = TRUE;
+	}
+	else
+	{
+		connected_to_server = Connect2Server(*m_caClientOptions);
+	}
+  
+	return true;
+}
+void rescan_mp_archives()
+{
+	FS_Path* mp_archs_path = FS.get_path("$game_arch_mp$");
+	FS.rescan_path(mp_archs_path->m_Path,
+		mp_archs_path->m_Flags.is(FS_Path::flRecurse)
+	);
+}
+
+bool	CLevel::net_start_client3				()
+{
+	OPTICK_EVENT("net_start_client3");
+ 
+	if(connected_to_server)
+	{
+		LPCSTR					level_name = NULL;
+		LPCSTR					level_ver = NULL;
+		LPCSTR					download_url = NULL;
+
+		if ( OnServer() && ai().get_alife() )	 
+		{
+			shared_str const & server_options = Server->GetConnectOptions();
+			level_name  = Server->game->level_name(server_options).c_str();  
+			level_ver	= Server->level_version		(server_options).c_str();  
+		} 
+		else					//multiplayer
+		{
+			level_name		= get_net_DescriptionData().map_name;
+			level_ver		= get_net_DescriptionData().map_version;
+			download_url	= get_net_DescriptionData().download_url;
+			rescan_mp_archives(); //because if we are using  
+		}
+
+		// Determine internal level-ID
+		int	level_id = pApp->Level_ID(level_name, level_ver, true);
+ 		if (level_id==-1)	
+		{
+			Disconnect			();
+
+			connected_to_server = FALSE;
+			Msg("! Level (name:%s), (version:%s), not found, try to download from:%s",
+				level_name, level_ver, download_url);
+			map_data.m_name					= level_name;
+			map_data.m_map_version			= level_ver;
+			map_data.m_map_download_url		= download_url;
+			map_data.m_map_loaded			= false;
+			return false;
+		}
+
+		Msg("--- net_start_client3: level_id [%d], level_name[%s], level_version[%s]", level_id, level_name, level_ver);
+ 
+		map_data.m_name					= level_name;
+		map_data.m_map_version			= level_ver;
+		map_data.m_map_download_url		= download_url;
+		map_data.m_map_loaded			= true;
+		
+		deny_m_spawn			= FALSE;
+		
+		// Load level
+		R_ASSERT2				(Load(level_id),"Loading failed.");
+		map_data.m_level_geom_crc32 = 0;
+		if (!IsGameTypeSingle())
+			CalculateLevelCrc32		();
+	}
+	return true;
+}
+
+#include "../xrPhysics/PHWorld.h"
+bool	CLevel::net_start_client4				()
+{
+	OPTICK_EVENT("net_start_client4");
+
+	if(connected_to_server)
+	{
+		// Begin spawn
+		OPTICK_EVENT("st_client_spawning")
+		g_pGamePersistent->LoadTitle		("st_client_spawning");
+		
+		// Send physics to single or multithreaded mode
+		create_physics_world				( &ObjectSpace, &Objects, &Device);
+ 		R_ASSERT							(physics_world());
+ 
+		m_ph_commander_physics_worldstep	= xr_new<CPHCommander>();
+		physics_world()->set_update_callback( m_ph_commander_physics_worldstep );
+ 		physics_world()->set_default_contact_shotmark( ContactShotMark );
+		physics_world()->set_default_character_contact_shotmark( CharacterContactShotMark );
+
+		VERIFY						( physics_world() );
+  
+		enable_mt_processing = true;
+
+		if(!Server)
+		{
+			// Waiting for connection/configuration completition
+			CTimer	timer_sync	;
+			timer_sync.Start	();
+			while	(!net_isCompleted_Connect())
+				Sleep	(5);
+
+			Msg		("* connection sync: %d ms", timer_sync.GetElapsed_ms());
+			while	(!net_isCompleted_Sync())	{ ClientReceive(); Sleep(5); }
+		}
+
+	}
+	return true;
+}
+
+void CLevel::ClientSendProfileData	()
+{
+	NET_Packet								NP;
+	NP.w_begin								(M_CREATE_PLAYER_STATE);
+	game_PlayerState	tmp_player_state	(NULL);
+	tmp_player_state.net_Export				(NP, TRUE);
+	Send									(NP,net_flags(TRUE, TRUE, TRUE, TRUE));
+}
+
+
+bool	CLevel::net_start_client5				()
+{
+	OPTICK_EVENT("net_start_client5");
+	if(connected_to_server)
+	{
+		// Textures
+		if	(!g_dedicated_server)
+		{
+			g_pGamePersistent->LoadTitle		("st_loading_textures");
+			Device.m_pRender->DeferredLoad		(FALSE);
+			Device.m_pRender->ResourcesDeferredUpload();
+			LL_CheckTextures					();
+		}
+		sended_request_connection_data	= FALSE;
+		deny_m_spawn					= TRUE;
+	}
+	return true;
+}
+
+bool	CLevel::net_start_client6				()
+{
+	// Для наглядности что ждем ответа !
+  	OPTICK_EVENT("net_start_client6");
+ 
+	if (connected_to_server)
+	{
+		OPTICK_EVENT("connected_to_server");
+
+		// Sync
+		{
+			OPTICK_EVENT("!synchronize_map_data()");
+			if (!synchronize_map_data())
+  				return false;
+ 		}
+
+		if (!game_configured)
+		{
+			OPTICK_EVENT("!game_configured");
+ 			pApp->LoadEnd						(); 
+			return true;
+		}
+
+		if (!g_dedicated_server)
+		{
+			g_hud->Load						();
+			g_hud->OnConnected				();
+		}
+
+		if (game && !g_dedicated_server)
+  			game->OnConnected();
+
+		g_pGamePersistent->LoadTitle		("st_client_synchronising");
+		Device.PreCache						(60, true, true);
+		net_start_result_total				= TRUE;
+	}
+	else
+	{
+		net_start_result_total				= FALSE;
+	}
+
+	pApp->LoadEnd							(); 
+	return true;
+}

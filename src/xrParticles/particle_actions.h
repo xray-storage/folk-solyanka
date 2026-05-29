@@ -1,0 +1,85 @@
+//---------------------------------------------------------------------------
+#pragma once
+#include <mutex>
+namespace PAPI
+{
+	struct ParticleEffect;
+
+	struct PARTICLES_API			ParticleAction
+	{
+		enum {
+			ALLOW_ROTATE = (1 << 1)
+		};
+		Flags32			m_Flags;
+		PActionEnum		type;	// Type field
+		ParticleAction() { m_Flags.zero(); }
+
+		virtual void 	Execute(ParticleEffect* pe, const float dt, float& m_max) = 0;
+		virtual void 	Transform(const Fmatrix& m) = 0;
+
+		virtual void 	Load(IReader& F) = 0;
+		virtual void 	Save(IWriter& F) = 0;
+	};
+
+	DEFINE_VECTOR(ParticleAction*, PAVec, PAVecIt);
+	class ParticleActions
+	{
+		PAVec				actions;
+		std::atomic<bool>	m_bLocked;
+		xrCriticalSection csParticleActionsLocks;
+
+	public:
+
+		ParticleActions()
+		{
+			std::lock_guard lock(csParticleActionsLocks);
+			actions.reserve(4);
+			m_bLocked.exchange(false);
+		}
+
+		~ParticleActions()
+		{
+			clear();
+		}
+
+		IC void			clear()
+		{
+			for (auto& it : actions)
+				xr_delete(it);
+			actions.clear();
+		}
+
+		IC void			append(ParticleAction* pa)
+		{
+			std::lock_guard lock(csParticleActionsLocks);
+			actions.push_back(pa);
+		}
+
+		IC bool			empty()
+		{
+			return	actions.empty();
+		}
+
+		IC PAVecIt		begin() { return	actions.begin(); }
+		IC PAVecIt		end() { return actions.end(); }
+
+
+		IC int			size() { return actions.size(); }
+		IC void			resize(int cnt)
+		{
+
+			std::lock_guard lock(csParticleActionsLocks);
+			actions.resize(cnt);
+		}
+		void			copy(ParticleActions* src);
+
+		void			lock()
+		{
+			m_bLocked.exchange(true);
+		}
+		void			unlock()
+		{
+			m_bLocked.exchange(false);
+		}
+	};
+};

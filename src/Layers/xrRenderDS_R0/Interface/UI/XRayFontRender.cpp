@@ -1,0 +1,22 @@
+#include "stdafx.h"
+#include "../../xrEngine/GameFont.h"
+ENGINE_API extern  Fvector2 g_current_font_scale;
+
+CDS0_FontRender::CDS0_FontRender() /*: m_index_count(0), m_vertex_count(0)*/
+{
+}
+
+CDS0_FontRender::~CDS0_FontRender()
+{
+}
+
+void CDS0_FontRender::Initialize(LPCSTR cShader, LPCSTR cTexture)
+{
+}
+
+
+void CDS0_FontRender::OnRender(CGameFont& owner)
+{
+
+	
+} 

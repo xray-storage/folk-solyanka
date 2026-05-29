@@ -1,0 +1,1287 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="Current" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <ClCompile Include="xrRenderDX10\Blender_Recorder_R3.cpp">
+      <Filter>RenderDX11</Filter>
+    </ClCompile>
+    <ClCompile Include="xrRenderDX10\dx10BufferUtils.cpp">
+      <Filter>RenderDX11</Filter>
+    </ClCompile>
+    <ClCompile Include="xrRenderDX10\dx10ConstantBuffer.cpp">
+      <Filter>RenderDX11</Filter>
+    </ClCompile>
+    <ClCompile Include="xrRenderDX10\dx10DetailManager_VS.cpp">
+      <Filter>RenderDX11</Filter>
+    </ClCompile>
+    <ClCompile Include="xrRenderDX10\dx10r_constants.cpp">
+      <Filter>RenderDX11</Filter>
+    </ClCompile>
+    <ClCompile Include="xrRenderDX10\dx10r_constants_cache.cpp">
+      <Filter>RenderDX11</Filter>
+    </ClCompile>
+    <ClCompile Include="xrRenderDX10\dx10StateUtils.cpp">
+      <Filter>RenderDX11</Filter>
+    </ClCompile>
+    <ClCompile Include="xrRenderDX10\dx10TextureUtils.cpp">
+      <Filter>RenderDX11</Filter>
+    </ClCompile>
+    <ClCompile Include="xrRenderDX10\dx11HW.cpp">
+      <Filter>RenderDX11</Filter>
+    </ClCompile>
+    <ClCompile Include="xrRenderDX10\dx11HWCaps.cpp">
+      <Filter>RenderDX11</Filter>
+    </ClCompile>
+    <ClCompile Include="xrRenderDX10\dx11RenderScreenshot.cpp">
+      <Filter>RenderDX11</Filter>
+    </ClCompile>
+    <ClCompile Include="xrRenderDX10\dx11ResourceManager_Resources.cpp">
+      <Filter>RenderDX11</Filter>
+    </ClCompile>
+    <ClCompile Include="xrRenderDX10\dx11ResourceManager_Scripting.cpp">
+      <Filter>RenderDX11</Filter>
+    </ClCompile>
+    <ClCompile Include="xrRenderDX10\dx11SH_RT.cpp">
+      <Filter>RenderDX11</Filter>
+    </ClCompile>
+    <ClCompile Include="xrRenderDX10\dx11SH_Texture.cpp">
+      <Filter>RenderDX11</Filter>
+    </ClCompile>
+    <ClCompile Include="xrRenderDX10\dx11Texture.cpp">
+      <Filter>RenderDX11</Filter>
+    </ClCompile>
+    <ClCompile Include="xrRenderDX10\3DFluid\dx103DFluidBlenders.cpp">
+      <Filter>RenderDX11\3DFluid</Filter>
+    </ClCompile>
+    <ClCompile Include="xrRenderDX10\3DFluid\dx103DFluidData.cpp">
+      <Filter>RenderDX11\3DFluid</Filter>
+    </ClCompile>
+    <ClCompile Include="xrRenderDX10\3DFluid\dx103DFluidEmitters.cpp">
+      <Filter>RenderDX11\3DFluid</Filter>
+    </ClCompile>
+    <ClCompile Include="xrRenderDX10\3DFluid\dx103DFluidGrid.cpp">
+      <Filter>RenderDX11\3DFluid</Filter>
+    </ClCompile>
+    <ClCompile Include="xrRenderDX10\3DFluid\dx103DFluidManager.cpp">
+      <Filter>RenderDX11\3DFluid</Filter>
+    </ClCompile>
+    <ClCompile Include="xrRenderDX10\3DFluid\dx103DFluidObstacles.cpp">
+      <Filter>RenderDX11\3DFluid</Filter>
+    </ClCompile>
+    <ClCompile Include="xrRenderDX10\3DFluid\dx103DFluidRenderer.cpp">
+      <Filter>RenderDX11\3DFluid</Filter>
+    </ClCompile>
+    <ClCompile Include="xrRenderDX10\3DFluid\dx103DFluidVolume.cpp">
+      <Filter>RenderDX11\3DFluid</Filter>
+    </ClCompile>
+    <ClCompile Include="xrRenderDX10\DX10 Rain\dx10RainBlender.cpp">
+      <Filter>RenderDX11\Rain</Filter>
+    </ClCompile>
+    <ClCompile Include="xrRenderDX10\StateManager\dx10SamplerStateCache.cpp">
+      <Filter>RenderDX11\StateManager</Filter>
+    </ClCompile>
+    <ClCompile Include="xrRenderDX10\StateManager\dx10ShaderResourceStateCache.cpp">
+      <Filter>RenderDX11\StateManager</Filter>
+    </ClCompile>
+    <ClCompile Include="xrRenderDX10\StateManager\dx10State.cpp">
+      <Filter>RenderDX11\StateManager</Filter>
+    </ClCompile>
+    <ClCompile Include="xrRenderDX10\StateManager\dx10StateCache.cpp">
+      <Filter>RenderDX11\StateManager</Filter>
+    </ClCompile>
+    <ClCompile Include="xrRenderDX10\StateManager\dx10StateManager.cpp">
+      <Filter>RenderDX11\StateManager</Filter>
+    </ClCompile>
+    <ClCompile Include="Blender_BmmD.cpp">
+      <Filter>_Core\blender</Filter>
+    </ClCompile>
+    <ClCompile Include="blender_cas.cpp">
+      <Filter>_Core\blender</Filter>
+    </ClCompile>
+    <ClCompile Include="blender_combine.cpp">
+      <Filter>_Core\blender</Filter>
+    </ClCompile>
+    <ClCompile Include="blender_deffer_aref.cpp">
+      <Filter>_Core\blender</Filter>
+    </ClCompile>
+    <ClCompile Include="blender_deffer_flat.cpp">
+      <Filter>_Core\blender</Filter>
+    </ClCompile>
+    <ClCompile Include="blender_deffer_model.cpp">
+      <Filter>_Core\blender</Filter>
+    </ClCompile>
+    <ClCompile Include="Blender_detail_still.cpp">
+      <Filter>_Core\blender</Filter>
+    </ClCompile>
+    <ClCompile Include="Blender_Editor_Selection.cpp">
+      <Filter>_Core\blender</Filter>
+    </ClCompile>
+    <ClCompile Include="Blender_Editor_Wire.cpp">
+      <Filter>_Core\blender</Filter>
+    </ClCompile>
+    <ClCompile Include="blender_fxaa.cpp">
+      <Filter>_Core\blender</Filter>
+    </ClCompile>
+    <ClCompile Include="blender_gtao.cpp">
+      <Filter>_Core\blender</Filter>
+    </ClCompile>
+    <ClCompile Include="blender_light_direct.cpp">
+      <Filter>_Core\blender</Filter>
+    </ClCompile>
+    <ClCompile Include="blender_light_mask.cpp">
+      <Filter>_Core\blender</Filter>
+    </ClCompile>
+    <ClCompile Include="blender_light_occq.cpp">
+      <Filter>_Core\blender</Filter>
+    </ClCompile>
+    <ClCompile Include="blender_light_point.cpp">
+      <Filter>_Core\blender</Filter>
+    </ClCompile>
+    <ClCompile Include="blender_light_reflected.cpp">
+      <Filter>_Core\blender</Filter>
+    </ClCompile>
+    <ClCompile Include="blender_light_spot.cpp">
+      <Filter>_Core\blender</Filter>
+    </ClCompile>
+    <ClCompile Include="Blender_Lm(EbB).cpp">
+      <Filter>_Core\blender</Filter>
+    </ClCompile>
+    <ClCompile Include="blender_luminance.cpp">
+      <Filter>_Core\blender</Filter>
+    </ClCompile>
+    <ClCompile Include="Blender_Model_EbB.cpp">
+      <Filter>_Core\blender</Filter>
+    </ClCompile>
+    <ClCompile Include="Blender_Particle.cpp">
+      <Filter>_Core\blender</Filter>
+    </ClCompile>
+    <ClCompile Include="Blender_Recorder_R2.cpp">
+      <Filter>_Core\blender</Filter>
+    </ClCompile>
+    <ClCompile Include="Blender_Recorder_StandartBinding.cpp">
+      <Filter>_Core\blender</Filter>
+    </ClCompile>
+    <ClCompile Include="blender_scale.cpp">
+      <Filter>_Core\blender</Filter>
+    </ClCompile>
+    <ClCompile Include="blender_screen_postprocess.cpp">
+      <Filter>_Core\blender</Filter>
+    </ClCompile>
+    <ClCompile Include="Blender_Screen_SET.cpp">
+      <Filter>_Core\blender</Filter>
+    </ClCompile>
+    <ClCompile Include="blender_smaa.cpp">
+      <Filter>_Core\blender</Filter>
+    </ClCompile>
+    <ClCompile Include="blender_ssao.cpp">
+      <Filter>_Core\blender</Filter>
+    </ClCompile>
+    <ClCompile Include="blender_taa.cpp">
+      <Filter>_Core\blender</Filter>
+    </ClCompile>
+    <ClCompile Include="Blender_tree.cpp">
+      <Filter>_Core\blender</Filter>
+    </ClCompile>
+    <ClCompile Include="blender_bloom_build.cpp">
+      <Filter>_Core\blender</Filter>
+    </ClCompile>
+    <ClCompile Include="blenders\Blender.cpp">
+      <Filter>_Core\blender</Filter>
+    </ClCompile>
+    <ClCompile Include="blenders\Blender_Palette.cpp">
+      <Filter>_Core\blender</Filter>
+    </ClCompile>
+    <ClCompile Include="blenders\Blender_Recorder.cpp">
+      <Filter>_Core\blender</Filter>
+    </ClCompile>
+    <ClCompile Include="dxDebugRender.cpp">
+      <Filter>dxInterfaceAPI</Filter>
+    </ClCompile>
+    <ClCompile Include="dxEnvironmentRender.cpp">
+      <Filter>dxInterfaceAPI</Filter>
+    </ClCompile>
+    <ClCompile Include="dxFontRender.cpp">
+      <Filter>dxInterfaceAPI</Filter>
+    </ClCompile>
+    <ClCompile Include="dxHashHelper.cpp">
+      <Filter>dxInterfaceAPI</Filter>
+    </ClCompile>
+    <ClCompile Include="dxLensFlareRender.cpp">
+      <Filter>dxInterfaceAPI</Filter>
+    </ClCompile>
+    <ClCompile Include="dxObjectSpaceRender.cpp">
+      <Filter>dxInterfaceAPI</Filter>
+    </ClCompile>
+    <ClCompile Include="dxRainRender.cpp">
+      <Filter>dxInterfaceAPI</Filter>
+    </ClCompile>
+    <ClCompile Include="dxRenderDeviceRender.cpp">
+      <Filter>dxInterfaceAPI</Filter>
+    </ClCompile>
+    <ClCompile Include="dxRenderFactory.cpp">
+      <Filter>dxInterfaceAPI</Filter>
+    </ClCompile>
+    <ClCompile Include="dxStatGraphRender.cpp">
+      <Filter>dxInterfaceAPI</Filter>
+    </ClCompile>
+    <ClCompile Include="dxStatsRender.cpp">
+      <Filter>dxInterfaceAPI</Filter>
+    </ClCompile>
+    <ClCompile Include="dxThunderboltDescRender.cpp">
+      <Filter>dxInterfaceAPI</Filter>
+    </ClCompile>
+    <ClCompile Include="dxThunderboltRender.cpp">
+      <Filter>dxInterfaceAPI</Filter>
+    </ClCompile>
+    <ClCompile Include="dxUIRender.cpp">
+      <Filter>dxInterfaceAPI</Filter>
+    </ClCompile>
+    <ClCompile Include="dxUISequenceVideoItem.cpp">
+      <Filter>dxInterfaceAPI</Filter>
+    </ClCompile>
+    <ClCompile Include="dxUIShader.cpp">
+      <Filter>dxInterfaceAPI</Filter>
+    </ClCompile>
+    <ClCompile Include="dxWallMarkArray.cpp">
+      <Filter>dxInterfaceAPI</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\xrEngine\ai_script_lua_extension.cpp">
+      <Filter>common</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\xrEngine\ai_script_lua_debug.cpp">
+      <Filter>common</Filter>
+    </ClCompile>
+    <ClCompile Include="Animation.cpp">
+      <Filter>common</Filter>
+    </ClCompile>
+    <ClCompile Include="D3DUtils.cpp">
+      <Filter>common</Filter>
+    </ClCompile>
+    <ClCompile Include="FLOD.cpp">
+      <Filter>_Core\visuals</Filter>
+    </ClCompile>
+    <ClCompile Include="FProgressive.cpp">
+      <Filter>_Core\visuals</Filter>
+    </ClCompile>
+    <ClCompile Include="FSkinned.cpp">
+      <Filter>_Core\visuals</Filter>
+    </ClCompile>
+    <ClCompile Include="FTreeVisual.cpp">
+      <Filter>_Core\visuals</Filter>
+    </ClCompile>
+    <ClCompile Include="FVisual.cpp">
+      <Filter>_Core\visuals</Filter>
+    </ClCompile>
+    <ClCompile Include="FBasicVisual.cpp">
+      <Filter>_Core\visuals</Filter>
+    </ClCompile>
+    <ClCompile Include="FHierrarhyVisual.cpp">
+      <Filter>_Core\visuals</Filter>
+    </ClCompile>
+    <ClCompile Include="DetailManager.cpp">
+      <Filter>_Core\details_manager</Filter>
+    </ClCompile>
+    <ClCompile Include="DetailManager_CACHE.cpp">
+      <Filter>_Core\details_manager</Filter>
+    </ClCompile>
+    <ClCompile Include="DetailManager_Decompress.cpp">
+      <Filter>_Core\details_manager</Filter>
+    </ClCompile>
+    <ClCompile Include="DetailManager_VS.cpp">
+      <Filter>_Core\details_manager</Filter>
+    </ClCompile>
+    <ClCompile Include="DetailModel.cpp">
+      <Filter>_Core\details_manager</Filter>
+    </ClCompile>
+    <ClCompile Include="ColorMapManager.cpp">
+      <Filter>common</Filter>
+    </ClCompile>
+    <ClCompile Include="EntryPoint.cpp">
+      <Filter>kernel</Filter>
+    </ClCompile>
+    <ClCompile Include="light.cpp">
+      <Filter>_Core\lighting</Filter>
+    </ClCompile>
+    <ClCompile Include="Light_DB.cpp">
+      <Filter>_Core\lighting</Filter>
+    </ClCompile>
+    <ClCompile Include="Light_Package.cpp">
+      <Filter>_Core\lighting</Filter>
+    </ClCompile>
+    <ClCompile Include="light_smapvis.cpp">
+      <Filter>_Core\lighting</Filter>
+    </ClCompile>
+    <ClCompile Include="light_vis.cpp">
+      <Filter>_Core\lighting</Filter>
+    </ClCompile>
+    <ClCompile Include="lights_render.cpp">
+      <Filter>_Core\lighting</Filter>
+    </ClCompile>
+    <ClCompile Include="LightTrack.cpp">
+      <Filter>_Core\lighting</Filter>
+    </ClCompile>
+    <ClCompile Include="r4_rendertarget_accum_direct.cpp">
+      <Filter>_Core\render_targets</Filter>
+    </ClCompile>
+    <ClCompile Include="r4_rendertarget_accum_omnipart_geom.cpp">
+      <Filter>_Core\render_targets</Filter>
+    </ClCompile>
+    <ClCompile Include="r4_rendertarget_accum_point.cpp">
+      <Filter>_Core\render_targets</Filter>
+    </ClCompile>
+    <ClCompile Include="r4_rendertarget_accum_point_geom.cpp">
+      <Filter>_Core\render_targets</Filter>
+    </ClCompile>
+    <ClCompile Include="r4_rendertarget_accum_reflected.cpp">
+      <Filter>_Core\render_targets</Filter>
+    </ClCompile>
+    <ClCompile Include="r4_rendertarget_accum_spot.cpp">
+      <Filter>_Core\render_targets</Filter>
+    </ClCompile>
+    <ClCompile Include="r4_rendertarget_accum_spot_geom.cpp">
+      <Filter>_Core\render_targets</Filter>
+    </ClCompile>
+    <ClCompile Include="r4_rendertarget_draw_rain.cpp">
+      <Filter>_Core\render_targets</Filter>
+    </ClCompile>
+    <ClCompile Include="r4_rendertarget_draw_volume.cpp">
+      <Filter>_Core\render_targets</Filter>
+    </ClCompile>
+    <ClCompile Include="r4_rendertarget_enable_scissor.cpp">
+      <Filter>_Core\render_targets</Filter>
+    </ClCompile>
+    <ClCompile Include="r4_rendertarget_phase_accumulator.cpp">
+      <Filter>_Core\render_targets</Filter>
+    </ClCompile>
+    <ClCompile Include="r4_rendertarget_phase_bloom.cpp">
+      <Filter>_Core\render_targets</Filter>
+    </ClCompile>
+    <ClCompile Include="r4_rendertarget_phase_cas.cpp">
+      <Filter>_Core\render_targets</Filter>
+    </ClCompile>
+    <ClCompile Include="r4_rendertarget_phase_combine.cpp">
+      <Filter>_Core\render_targets</Filter>
+    </ClCompile>
+    <ClCompile Include="r4_rendertarget_phase_dlss.cpp">
+      <Filter>_Core\render_targets</Filter>
+    </ClCompile>
+    <ClCompile Include="r4_rendertarget_phase_fsr.cpp">
+      <Filter>_Core\render_targets</Filter>
+    </ClCompile>
+    <ClCompile Include="r4_rendertarget_phase_fxaa.cpp">
+      <Filter>_Core\render_targets</Filter>
+    </ClCompile>
+    <ClCompile Include="r4_rendertarget_phase_gtao.cpp">
+      <Filter>_Core\render_targets</Filter>
+    </ClCompile>
+    <ClCompile Include="r4_rendertarget_phase_luminance.cpp">
+      <Filter>_Core\render_targets</Filter>
+    </ClCompile>
+    <ClCompile Include="r4_rendertarget_phase_occq.cpp">
+      <Filter>_Core\render_targets</Filter>
+    </ClCompile>
+    <ClCompile Include="r4_rendertarget_phase_PP.cpp">
+      <Filter>_Core\render_targets</Filter>
+    </ClCompile>
+    <ClCompile Include="r4_rendertarget_phase_puddles.cpp">
+      <Filter>_Core\render_targets</Filter>
+    </ClCompile>
+    <ClCompile Include="r4_rendertarget_phase_rain.cpp">
+      <Filter>_Core\render_targets</Filter>
+    </ClCompile>
+    <ClCompile Include="r4_rendertarget_phase_scale.cpp">
+      <Filter>_Core\render_targets</Filter>
+    </ClCompile>
+    <ClCompile Include="r4_rendertarget_phase_scene.cpp">
+      <Filter>_Core\render_targets</Filter>
+    </ClCompile>
+    <ClCompile Include="r4_rendertarget_phase_screen_postprocess.cpp">
+      <Filter>_Core\render_targets</Filter>
+    </ClCompile>
+    <ClCompile Include="r4_rendertarget_phase_smaa.cpp">
+      <Filter>_Core\render_targets</Filter>
+    </ClCompile>
+    <ClCompile Include="r4_rendertarget_phase_smap_D.cpp">
+      <Filter>_Core\render_targets</Filter>
+    </ClCompile>
+    <ClCompile Include="r4_rendertarget_phase_smap_S.cpp">
+      <Filter>_Core\render_targets</Filter>
+    </ClCompile>
+    <ClCompile Include="r4_rendertarget_phase_ssao.cpp">
+      <Filter>_Core\render_targets</Filter>
+    </ClCompile>
+    <ClCompile Include="r4_rendertarget_phase_taa.cpp">
+      <Filter>_Core\render_targets</Filter>
+    </ClCompile>
+    <ClCompile Include="r4_rendertarget.cpp">
+      <Filter>_Core\render_targets</Filter>
+    </ClCompile>
+    <ClCompile Include="r__blenders.cpp">
+      <Filter>_Core\render_core</Filter>
+    </ClCompile>
+    <ClCompile Include="R_Backend.cpp">
+      <Filter>common\backend</Filter>
+    </ClCompile>
+    <ClCompile Include="R_Backend_DBG.cpp">
+      <Filter>common\backend</Filter>
+    </ClCompile>
+    <ClCompile Include="R_Backend_hemi.cpp">
+      <Filter>common\backend</Filter>
+    </ClCompile>
+    <ClCompile Include="R_Backend_LOD.cpp">
+      <Filter>common\backend</Filter>
+    </ClCompile>
+    <ClCompile Include="R_Backend_Runtime.cpp">
+      <Filter>common\backend</Filter>
+    </ClCompile>
+    <ClCompile Include="R_Backend_tree.cpp">
+      <Filter>common\backend</Filter>
+    </ClCompile>
+    <ClCompile Include="R_Backend_xform.cpp">
+      <Filter>common\backend</Filter>
+    </ClCompile>
+    <ClCompile Include="ParticleEffect.cpp">
+      <Filter>_Core\particles</Filter>
+    </ClCompile>
+    <ClCompile Include="ParticleEffectDef.cpp">
+      <Filter>_Core\particles</Filter>
+    </ClCompile>
+    <ClCompile Include="ParticleGroup.cpp">
+      <Filter>_Core\particles</Filter>
+    </ClCompile>
+    <ClCompile Include="PSLibrary.cpp">
+      <Filter>_Core\particles</Filter>
+    </ClCompile>
+    <ClCompile Include="HWCaps.cpp">
+      <Filter>kernel</Filter>
+    </ClCompile>
+    <ClCompile Include="SH_Atomic.cpp">
+      <Filter>_Core\shaders</Filter>
+    </ClCompile>
+    <ClCompile Include="SH_Constant.cpp">
+      <Filter>_Core\shaders</Filter>
+    </ClCompile>
+    <ClCompile Include="SH_Matrix.cpp">
+      <Filter>_Core\shaders</Filter>
+    </ClCompile>
+    <ClCompile Include="Shader.cpp">
+      <Filter>_Core\shaders</Filter>
+    </ClCompile>
+    <ClCompile Include="r4_loader.cpp">
+      <Filter>_Core\render_core</Filter>
+    </ClCompile>
+    <ClCompile Include="r__dsgraph_build.cpp">
+      <Filter>_Core\render_core\render_graphs</Filter>
+    </ClCompile>
+    <ClCompile Include="r__dsgraph_render.cpp">
+      <Filter>_Core\render_core\render_graphs</Filter>
+    </ClCompile>
+    <ClCompile Include="r__dsgraph_render_lods.cpp">
+      <Filter>_Core\render_core\render_graphs</Filter>
+    </ClCompile>
+    <ClCompile Include="HOM.cpp">
+      <Filter>_Core\hom</Filter>
+    </ClCompile>
+    <ClCompile Include="occRasterizer.cpp">
+      <Filter>_Core\hom</Filter>
+    </ClCompile>
+    <ClCompile Include="occRasterizer_core.cpp">
+      <Filter>_Core\hom</Filter>
+    </ClCompile>
+    <ClCompile Include="SkeletonAnimated.cpp">
+      <Filter>common\skeletons</Filter>
+    </ClCompile>
+    <ClCompile Include="SkeletonCustom.cpp">
+      <Filter>common\skeletons</Filter>
+    </ClCompile>
+    <ClCompile Include="SkeletonRigid.cpp">
+      <Filter>common\skeletons</Filter>
+    </ClCompile>
+    <ClCompile Include="SkeletonX.cpp">
+      <Filter>common\skeletons</Filter>
+    </ClCompile>
+    <ClCompile Include="du_box.cpp">
+      <Filter>common\du</Filter>
+    </ClCompile>
+    <ClCompile Include="du_cone.cpp">
+      <Filter>common\du</Filter>
+    </ClCompile>
+    <ClCompile Include="du_cylinder.cpp">
+      <Filter>common\du</Filter>
+    </ClCompile>
+    <ClCompile Include="du_sphere.cpp">
+      <Filter>common\du</Filter>
+    </ClCompile>
+    <ClCompile Include="du_sphere_part.cpp">
+      <Filter>common\du</Filter>
+    </ClCompile>
+    <ClCompile Include="stdafx.cpp">
+      <Filter>kernel</Filter>
+    </ClCompile>
+    <ClCompile Include="tga.cpp">
+      <Filter>common</Filter>
+    </ClCompile>
+    <ClCompile Include="tss_def.cpp">
+      <Filter>common</Filter>
+    </ClCompile>
+    <ClCompile Include="uber_deffer.cpp">
+      <Filter>common</Filter>
+    </ClCompile>
+    <ClCompile Include="VertexCache.cpp">
+      <Filter>common</Filter>
+    </ClCompile>
+    <ClCompile Include="R_calculate.cpp">
+      <Filter>_Core\render_core</Filter>
+    </ClCompile>
+    <ClCompile Include="ModelPool.cpp">
+      <Filter>_Core</Filter>
+    </ClCompile>
+    <ClCompile Include="xrRender_console.cpp">
+      <Filter>kernel</Filter>
+    </ClCompile>
+    <ClCompile Include="ResourceManager_Reset.cpp">
+      <Filter>_Core</Filter>
+    </ClCompile>
+    <ClCompile Include="RenderScreenshot.cpp">
+      <Filter>_Core</Filter>
+    </ClCompile>
+    <ClCompile Include="ResourceManager.cpp">
+      <Filter>_Core</Filter>
+    </ClCompile>
+    <ClCompile Include="ResourceManager_Loader.cpp">
+      <Filter>_Core</Filter>
+    </ClCompile>
+    <ClCompile Include="WallmarksEngine.cpp">
+      <Filter>_Core</Filter>
+    </ClCompile>
+    <ClCompile Include="TextureDescrManager.cpp">
+      <Filter>_Core</Filter>
+    </ClCompile>
+    <ClCompile Include="stats_manager.cpp">
+      <Filter>_Core</Filter>
+    </ClCompile>
+    <ClCompile Include="r_constants.cpp">
+      <Filter>_Core\shaders</Filter>
+    </ClCompile>
+    <ClCompile Include="R_DStreams.cpp">
+      <Filter>_Core\shaders</Filter>
+    </ClCompile>
+    <ClCompile Include="ETextureParams.cpp">
+      <Filter>common</Filter>
+    </ClCompile>
+    <ClCompile Include="OverlayAPI\DLSSWrapper.cpp">
+      <Filter>Wrappers</Filter>
+    </ClCompile>
+    <ClCompile Include="OverlayAPI\FSR2Wrapper.cpp">
+      <Filter>Wrappers</Filter>
+    </ClCompile>
+    <ClCompile Include="dxApplicationRender.cpp">
+      <Filter>dxInterfaceAPI</Filter>
+    </ClCompile>
+    <ClCompile Include="r4_render_main.cpp">
+      <Filter>_Core\render_core\rendering_precalculation</Filter>
+    </ClCompile>
+    <ClCompile Include="r4_R_render.cpp">
+      <Filter>_Core\render_core\rendering_precalculation</Filter>
+    </ClCompile>
+    <ClCompile Include="r4_shaders_loader.cpp">
+      <Filter>_Core\render_core\rendering_precalculation</Filter>
+    </ClCompile>
+    <ClCompile Include="r4_R_rain.cpp">
+      <Filter>_Core\render_core\sun_rain</Filter>
+    </ClCompile>
+    <ClCompile Include="R_sun.cpp">
+      <Filter>_Core\render_core\sun_rain</Filter>
+    </ClCompile>
+    <ClCompile Include="r__occlusion.cpp">
+      <Filter>_Core\render_core\occ</Filter>
+    </ClCompile>
+    <ClCompile Include="r__sector_traversal.cpp">
+      <Filter>_Core\render_core\occ</Filter>
+    </ClCompile>
+    <ClCompile Include="r__sector_detect.cpp">
+      <Filter>_Core\render_core\occ</Filter>
+    </ClCompile>
+    <ClCompile Include="r__sector.cpp">
+      <Filter>_Core\render_core\occ</Filter>
+    </ClCompile>
+    <ClCompile Include="r__dsgraph_optimize.cpp">
+      <Filter>_Core\render_core\optimize</Filter>
+    </ClCompile>
+    <ClCompile Include="ParticlesGroupItem.cpp">
+      <Filter>_Core\particles</Filter>
+    </ClCompile>
+    <ClCompile Include="ParticleGroupDef.cpp">
+      <Filter>_Core\particles</Filter>
+    </ClCompile>
+    <ClCompile Include="BlenderGasMask.cpp">
+      <Filter>_Core\blender</Filter>
+    </ClCompile>
+    <ClCompile Include="BlenderGamma.cpp">
+      <Filter>_Core\blender</Filter>
+    </ClCompile>
+    <ClCompile Include="RenderTargetPhaseGamma.cpp">
+      <Filter>_Core</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="..\..\Include\xrRender\animation_blend.h">
+      <Filter>common\RenderInclude</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Include\xrRender\animation_motion.h">
+      <Filter>common\RenderInclude</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Include\xrRender\ApplicationRender.h">
+      <Filter>common\RenderInclude</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Include\xrRender\ConsoleRender.h">
+      <Filter>common\RenderInclude</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Include\xrRender\DebugRender.h">
+      <Filter>common\RenderInclude</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Include\xrRender\DebugShader.h">
+      <Filter>common\RenderInclude</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Include\xrRender\DrawUtils.h">
+      <Filter>common\RenderInclude</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Include\xrRender\EnvironmentRender.h">
+      <Filter>common\RenderInclude</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Include\xrRender\FactoryPtr.h">
+      <Filter>common\RenderInclude</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Include\xrRender\FontRender.h">
+      <Filter>common\RenderInclude</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Include\xrRender\Kinematics.h">
+      <Filter>common\RenderInclude</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Include\xrRender\KinematicsAnimated.h">
+      <Filter>common\RenderInclude</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Include\xrRender\LensFlareRender.h">
+      <Filter>common\RenderInclude</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Include\xrRender\ObjectSpaceRender.h">
+      <Filter>common\RenderInclude</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Include\xrRender\ParticleCustom.h">
+      <Filter>common\RenderInclude</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Include\xrRender\particles_systems_library_interface.hpp">
+      <Filter>common\RenderInclude</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Include\xrRender\RainRender.h">
+      <Filter>common\RenderInclude</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Include\xrRender\RenderDetailModel.h">
+      <Filter>common\RenderInclude</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Include\xrRender\RenderDeviceRender.h">
+      <Filter>common\RenderInclude</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Include\xrRender\RenderFactory.h">
+      <Filter>common\RenderInclude</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Include\xrRender\RenderVisual.h">
+      <Filter>common\RenderInclude</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Include\xrRender\StatGraphRender.h">
+      <Filter>common\RenderInclude</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Include\xrRender\StatsRender.h">
+      <Filter>common\RenderInclude</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Include\xrRender\ThunderboltDescRender.h">
+      <Filter>common\RenderInclude</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Include\xrRender\ThunderboltRender.h">
+      <Filter>common\RenderInclude</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Include\xrRender\UIRender.h">
+      <Filter>common\RenderInclude</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Include\xrRender\UISequenceVideoItem.h">
+      <Filter>common\RenderInclude</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Include\xrRender\UIShader.h">
+      <Filter>common\RenderInclude</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Include\xrRender\WallMarkArray.h">
+      <Filter>common\RenderInclude</Filter>
+    </ClInclude>
+    <ClInclude Include="xrRenderDX10\dx10BufferUtils.h">
+      <Filter>RenderDX11</Filter>
+    </ClInclude>
+    <ClInclude Include="xrRenderDX10\dx10ConstantBuffer.h">
+      <Filter>RenderDX11</Filter>
+    </ClInclude>
+    <ClInclude Include="xrRenderDX10\dx10ConstantBuffer_impl.h">
+      <Filter>RenderDX11</Filter>
+    </ClInclude>
+    <ClInclude Include="xrRenderDX10\dx10R_Backend_Runtime.h">
+      <Filter>RenderDX11</Filter>
+    </ClInclude>
+    <ClInclude Include="xrRenderDX10\dx10r_constants_cache.h">
+      <Filter>RenderDX11</Filter>
+    </ClInclude>
+    <ClInclude Include="xrRenderDX10\dx10StateUtils.h">
+      <Filter>RenderDX11</Filter>
+    </ClInclude>
+    <ClInclude Include="xrRenderDX10\dx10TextureUtils.h">
+      <Filter>RenderDX11</Filter>
+    </ClInclude>
+    <ClInclude Include="xrRenderDX10\DXCommonTypes.h">
+      <Filter>RenderDX11</Filter>
+    </ClInclude>
+    <ClInclude Include="xrRenderDX10\DxgiFormat.h">
+      <Filter>RenderDX11</Filter>
+    </ClInclude>
+    <ClInclude Include="xrRenderDX10\3DFluid\dx103DFluidBlenders.h">
+      <Filter>RenderDX11\3DFluid</Filter>
+    </ClInclude>
+    <ClInclude Include="xrRenderDX10\3DFluid\dx103DFluidData.h">
+      <Filter>RenderDX11\3DFluid</Filter>
+    </ClInclude>
+    <ClInclude Include="xrRenderDX10\3DFluid\dx103DFluidEmitters.h">
+      <Filter>RenderDX11\3DFluid</Filter>
+    </ClInclude>
+    <ClInclude Include="xrRenderDX10\3DFluid\dx103DFluidGrid.h">
+      <Filter>RenderDX11\3DFluid</Filter>
+    </ClInclude>
+    <ClInclude Include="xrRenderDX10\3DFluid\dx103DFluidManager.h">
+      <Filter>RenderDX11\3DFluid</Filter>
+    </ClInclude>
+    <ClInclude Include="xrRenderDX10\3DFluid\dx103DFluidObstacles.h">
+      <Filter>RenderDX11\3DFluid</Filter>
+    </ClInclude>
+    <ClInclude Include="xrRenderDX10\3DFluid\dx103DFluidRenderer.h">
+      <Filter>RenderDX11\3DFluid</Filter>
+    </ClInclude>
+    <ClInclude Include="xrRenderDX10\3DFluid\dx103DFluidVolume.h">
+      <Filter>RenderDX11\3DFluid</Filter>
+    </ClInclude>
+    <ClInclude Include="xrRenderDX10\DX10 Rain\dx10RainBlender.h">
+      <Filter>RenderDX11\Rain</Filter>
+    </ClInclude>
+    <ClInclude Include="xrRenderDX10\StateManager\dx10SamplerStateCache.h">
+      <Filter>RenderDX11\StateManager</Filter>
+    </ClInclude>
+    <ClInclude Include="xrRenderDX10\StateManager\dx10ShaderResourceStateCache.h">
+      <Filter>RenderDX11\StateManager</Filter>
+    </ClInclude>
+    <ClInclude Include="xrRenderDX10\StateManager\dx10State.h">
+      <Filter>RenderDX11\StateManager</Filter>
+    </ClInclude>
+    <ClInclude Include="xrRenderDX10\StateManager\dx10StateCache.h">
+      <Filter>RenderDX11\StateManager</Filter>
+    </ClInclude>
+    <ClInclude Include="xrRenderDX10\StateManager\dx10StateCacheImpl.h">
+      <Filter>RenderDX11\StateManager</Filter>
+    </ClInclude>
+    <ClInclude Include="xrRenderDX10\StateManager\dx10StateManager.h">
+      <Filter>RenderDX11\StateManager</Filter>
+    </ClInclude>
+    <ClInclude Include="Blender_tree.h">
+      <Filter>_Core\blender</Filter>
+    </ClInclude>
+    <ClInclude Include="Blender_BmmD.h">
+      <Filter>_Core\blender</Filter>
+    </ClInclude>
+    <ClInclude Include="blender_cas.h">
+      <Filter>_Core\blender</Filter>
+    </ClInclude>
+    <ClInclude Include="blender_combine.h">
+      <Filter>_Core\blender</Filter>
+    </ClInclude>
+    <ClInclude Include="blender_deffer_aref.h">
+      <Filter>_Core\blender</Filter>
+    </ClInclude>
+    <ClInclude Include="blender_deffer_flat.h">
+      <Filter>_Core\blender</Filter>
+    </ClInclude>
+    <ClInclude Include="blender_deffer_model.h">
+      <Filter>_Core\blender</Filter>
+    </ClInclude>
+    <ClInclude Include="Blender_detail_still.h">
+      <Filter>_Core\blender</Filter>
+    </ClInclude>
+    <ClInclude Include="Blender_Editor_Selection.h">
+      <Filter>_Core\blender</Filter>
+    </ClInclude>
+    <ClInclude Include="Blender_Editor_Wire.h">
+      <Filter>_Core\blender</Filter>
+    </ClInclude>
+    <ClInclude Include="blender_fxaa.h">
+      <Filter>_Core\blender</Filter>
+    </ClInclude>
+    <ClInclude Include="blender_gtao.h">
+      <Filter>_Core\blender</Filter>
+    </ClInclude>
+    <ClInclude Include="blender_light_direct.h">
+      <Filter>_Core\blender</Filter>
+    </ClInclude>
+    <ClInclude Include="blender_light_mask.h">
+      <Filter>_Core\blender</Filter>
+    </ClInclude>
+    <ClInclude Include="blender_light_occq.h">
+      <Filter>_Core\blender</Filter>
+    </ClInclude>
+    <ClInclude Include="blender_light_point.h">
+      <Filter>_Core\blender</Filter>
+    </ClInclude>
+    <ClInclude Include="blender_light_reflected.h">
+      <Filter>_Core\blender</Filter>
+    </ClInclude>
+    <ClInclude Include="blender_light_spot.h">
+      <Filter>_Core\blender</Filter>
+    </ClInclude>
+    <ClInclude Include="Blender_Lm(EbB).h">
+      <Filter>_Core\blender</Filter>
+    </ClInclude>
+    <ClInclude Include="blender_luminance.h">
+      <Filter>_Core\blender</Filter>
+    </ClInclude>
+    <ClInclude Include="Blender_Model_EbB.h">
+      <Filter>_Core\blender</Filter>
+    </ClInclude>
+    <ClInclude Include="Blender_Particle.h">
+      <Filter>_Core\blender</Filter>
+    </ClInclude>
+    <ClInclude Include="blender_scale.h">
+      <Filter>_Core\blender</Filter>
+    </ClInclude>
+    <ClInclude Include="blender_screen_postprocess.h">
+      <Filter>_Core\blender</Filter>
+    </ClInclude>
+    <ClInclude Include="Blender_Screen_SET.h">
+      <Filter>_Core\blender</Filter>
+    </ClInclude>
+    <ClInclude Include="blender_smaa.h">
+      <Filter>_Core\blender</Filter>
+    </ClInclude>
+    <ClInclude Include="blender_ssao.h">
+      <Filter>_Core\blender</Filter>
+    </ClInclude>
+    <ClInclude Include="blender_taa.h">
+      <Filter>_Core\blender</Filter>
+    </ClInclude>
+    <ClInclude Include="blender_bloom_build.h">
+      <Filter>_Core\blender</Filter>
+    </ClInclude>
+    <ClInclude Include="blenders\Blender.h">
+      <Filter>_Core\blender</Filter>
+    </ClInclude>
+    <ClInclude Include="blenders\Blender_CLSID.h">
+      <Filter>_Core\blender</Filter>
+    </ClInclude>
+    <ClInclude Include="blenders\Blender_Recorder.h">
+      <Filter>_Core\blender</Filter>
+    </ClInclude>
+    <ClInclude Include="dxWallMarkArray.h">
+      <Filter>dxInterfaceAPI</Filter>
+    </ClInclude>
+    <ClInclude Include="dxDebugRender.h">
+      <Filter>dxInterfaceAPI</Filter>
+    </ClInclude>
+    <ClInclude Include="dxEnvironmentRender.h">
+      <Filter>dxInterfaceAPI</Filter>
+    </ClInclude>
+    <ClInclude Include="dxFontRender.h">
+      <Filter>dxInterfaceAPI</Filter>
+    </ClInclude>
+    <ClInclude Include="dxHashHelper.h">
+      <Filter>dxInterfaceAPI</Filter>
+    </ClInclude>
+    <ClInclude Include="dxLensFlareRender.h">
+      <Filter>dxInterfaceAPI</Filter>
+    </ClInclude>
+    <ClInclude Include="dxObjectSpaceRender.h">
+      <Filter>dxInterfaceAPI</Filter>
+    </ClInclude>
+    <ClInclude Include="dxParticleCustom.h">
+      <Filter>dxInterfaceAPI</Filter>
+    </ClInclude>
+    <ClInclude Include="dxRainRender.h">
+      <Filter>dxInterfaceAPI</Filter>
+    </ClInclude>
+    <ClInclude Include="dxRenderDeviceRender.h">
+      <Filter>dxInterfaceAPI</Filter>
+    </ClInclude>
+    <ClInclude Include="dxRenderFactory.h">
+      <Filter>dxInterfaceAPI</Filter>
+    </ClInclude>
+    <ClInclude Include="dxStatGraphRender.h">
+      <Filter>dxInterfaceAPI</Filter>
+    </ClInclude>
+    <ClInclude Include="dxStatsRender.h">
+      <Filter>dxInterfaceAPI</Filter>
+    </ClInclude>
+    <ClInclude Include="dxThunderboltDescRender.h">
+      <Filter>dxInterfaceAPI</Filter>
+    </ClInclude>
+    <ClInclude Include="dxThunderboltRender.h">
+      <Filter>dxInterfaceAPI</Filter>
+    </ClInclude>
+    <ClInclude Include="dxUIRender.h">
+      <Filter>dxInterfaceAPI</Filter>
+    </ClInclude>
+    <ClInclude Include="dxUISequenceVideoItem.h">
+      <Filter>dxInterfaceAPI</Filter>
+    </ClInclude>
+    <ClInclude Include="dxUIShader.h">
+      <Filter>dxInterfaceAPI</Filter>
+    </ClInclude>
+    <ClInclude Include="cl_intersect.h">
+      <Filter>common</Filter>
+    </ClInclude>
+    <ClInclude Include="AnimationKeyCalculate.h">
+      <Filter>common</Filter>
+    </ClInclude>
+    <ClInclude Include="Animation.h">
+      <Filter>common</Filter>
+    </ClInclude>
+    <ClInclude Include="D3DUtils.h">
+      <Filter>common</Filter>
+    </ClInclude>
+    <ClInclude Include="FVisual.h">
+      <Filter>_Core\visuals</Filter>
+    </ClInclude>
+    <ClInclude Include="FHierrarhyVisual.h">
+      <Filter>_Core\visuals</Filter>
+    </ClInclude>
+    <ClInclude Include="FLOD.h">
+      <Filter>_Core\visuals</Filter>
+    </ClInclude>
+    <ClInclude Include="FProgressive.h">
+      <Filter>_Core\visuals</Filter>
+    </ClInclude>
+    <ClInclude Include="FSkinned.h">
+      <Filter>_Core\visuals</Filter>
+    </ClInclude>
+    <ClInclude Include="FTreeVisual.h">
+      <Filter>_Core\visuals</Filter>
+    </ClInclude>
+    <ClInclude Include="FVF.h">
+      <Filter>_Core\visuals</Filter>
+    </ClInclude>
+    <ClInclude Include="FBasicVisual.h">
+      <Filter>_Core\visuals</Filter>
+    </ClInclude>
+    <ClInclude Include="DetailModel.h">
+      <Filter>_Core\details_manager</Filter>
+    </ClInclude>
+    <ClInclude Include="DetailFormat.h">
+      <Filter>_Core\details_manager</Filter>
+    </ClInclude>
+    <ClInclude Include="DetailManager.h">
+      <Filter>_Core\details_manager</Filter>
+    </ClInclude>
+    <ClInclude Include="ColorMapManager.h">
+      <Filter>common</Filter>
+    </ClInclude>
+    <ClInclude Include="light.h">
+      <Filter>_Core\lighting</Filter>
+    </ClInclude>
+    <ClInclude Include="Light_DB.h">
+      <Filter>_Core\lighting</Filter>
+    </ClInclude>
+    <ClInclude Include="Light_Package.h">
+      <Filter>_Core\lighting</Filter>
+    </ClInclude>
+    <ClInclude Include="light_smapvis.h">
+      <Filter>_Core\lighting</Filter>
+    </ClInclude>
+    <ClInclude Include="LightTrack.h">
+      <Filter>_Core\lighting</Filter>
+    </ClInclude>
+    <ClInclude Include="r4_rendertarget_wallmarks.h">
+      <Filter>_Core\render_targets</Filter>
+    </ClInclude>
+    <ClInclude Include="r4_rendertarget.h">
+      <Filter>_Core\render_targets</Filter>
+    </ClInclude>
+    <ClInclude Include="r__types.h">
+      <Filter>_Core\render_core</Filter>
+    </ClInclude>
+    <ClInclude Include="R_Backend_xform.h">
+      <Filter>common\backend</Filter>
+    </ClInclude>
+    <ClInclude Include="R_Backend.h">
+      <Filter>common\backend</Filter>
+    </ClInclude>
+    <ClInclude Include="R_Backend_hemi.h">
+      <Filter>common\backend</Filter>
+    </ClInclude>
+    <ClInclude Include="R_Backend_LOD.h">
+      <Filter>common\backend</Filter>
+    </ClInclude>
+    <ClInclude Include="R_Backend_Runtime.h">
+      <Filter>common\backend</Filter>
+    </ClInclude>
+    <ClInclude Include="R_Backend_tree.h">
+      <Filter>common\backend</Filter>
+    </ClInclude>
+    <ClInclude Include="ParticleEffect.h">
+      <Filter>_Core\particles</Filter>
+    </ClInclude>
+    <ClInclude Include="ParticleEffectDef.h">
+      <Filter>_Core\particles</Filter>
+    </ClInclude>
+    <ClInclude Include="ParticleGroup.h">
+      <Filter>_Core\particles</Filter>
+    </ClInclude>
+    <ClInclude Include="PSLibrary.h">
+      <Filter>_Core\particles</Filter>
+    </ClInclude>
+    <ClInclude Include="HWCaps.h">
+      <Filter>kernel</Filter>
+    </ClInclude>
+    <ClInclude Include="HW.h">
+      <Filter>kernel</Filter>
+    </ClInclude>
+    <ClInclude Include="ShaderResourceTraits.h">
+      <Filter>_Core\shaders</Filter>
+    </ClInclude>
+    <ClInclude Include="SH_Atomic.h">
+      <Filter>_Core\shaders</Filter>
+    </ClInclude>
+    <ClInclude Include="SH_Constant.h">
+      <Filter>_Core\shaders</Filter>
+    </ClInclude>
+    <ClInclude Include="SH_Matrix.h">
+      <Filter>_Core\shaders</Filter>
+    </ClInclude>
+    <ClInclude Include="SH_RT.h">
+      <Filter>_Core\shaders</Filter>
+    </ClInclude>
+    <ClInclude Include="SH_Texture.h">
+      <Filter>_Core\shaders</Filter>
+    </ClInclude>
+    <ClInclude Include="Shader.h">
+      <Filter>_Core\shaders</Filter>
+    </ClInclude>
+    <ClInclude Include="r4.h">
+      <Filter>_Core\render_core</Filter>
+    </ClInclude>
+    <ClInclude Include="r__dsgraph_types.h">
+      <Filter>_Core\render_core\render_graphs</Filter>
+    </ClInclude>
+    <ClInclude Include="r__dsgraph_structure.h">
+      <Filter>_Core\render_core\render_graphs</Filter>
+    </ClInclude>
+    <ClInclude Include="HOM.h">
+      <Filter>_Core\hom</Filter>
+    </ClInclude>
+    <ClInclude Include="occRasterizer.h">
+      <Filter>_Core\hom</Filter>
+    </ClInclude>
+    <ClInclude Include="QueryHelper.h">
+      <Filter>_Core\hom</Filter>
+    </ClInclude>
+    <ClInclude Include="SkeletonX.h">
+      <Filter>common\skeletons</Filter>
+    </ClInclude>
+    <ClInclude Include="SkeletonAnimated.h">
+      <Filter>common\skeletons</Filter>
+    </ClInclude>
+    <ClInclude Include="SkeletonCustom.h">
+      <Filter>common\skeletons</Filter>
+    </ClInclude>
+    <ClInclude Include="du_sphere_part.h">
+      <Filter>common\du</Filter>
+    </ClInclude>
+    <ClInclude Include="du_box.h">
+      <Filter>common\du</Filter>
+    </ClInclude>
+    <ClInclude Include="du_cone.h">
+      <Filter>common\du</Filter>
+    </ClInclude>
+    <ClInclude Include="du_cylinder.h">
+      <Filter>common\du</Filter>
+    </ClInclude>
+    <ClInclude Include="du_sphere.h">
+      <Filter>common\du</Filter>
+    </ClInclude>
+    <ClInclude Include="stdafx.h">
+      <Filter>kernel</Filter>
+    </ClInclude>
+    <ClInclude Include="tga.h">
+      <Filter>common</Filter>
+    </ClInclude>
+    <ClInclude Include="tss.h">
+      <Filter>common</Filter>
+    </ClInclude>
+    <ClInclude Include="tss_def.h">
+      <Filter>common</Filter>
+    </ClInclude>
+    <ClInclude Include="uber_deffer.h">
+      <Filter>common</Filter>
+    </ClInclude>
+    <ClInclude Include="VertexCache.h">
+      <Filter>common</Filter>
+    </ClInclude>
+    <ClInclude Include="SMAP_Allocator.h">
+      <Filter>_Core</Filter>
+    </ClInclude>
+    <ClInclude Include="ModelPool.h">
+      <Filter>_Core</Filter>
+    </ClInclude>
+    <ClInclude Include="xrRender_console.h">
+      <Filter>kernel</Filter>
+    </ClInclude>
+    <ClInclude Include="ResourceManager.h">
+      <Filter>_Core</Filter>
+    </ClInclude>
+    <ClInclude Include="WallmarksEngine.h">
+      <Filter>_Core</Filter>
+    </ClInclude>
+    <ClInclude Include="TextureDescrManager.h">
+      <Filter>_Core</Filter>
+    </ClInclude>
+    <ClInclude Include="stats_manager.h">
+      <Filter>_Core</Filter>
+    </ClInclude>
+    <ClInclude Include="r_constants.h">
+      <Filter>_Core\shaders</Filter>
+    </ClInclude>
+    <ClInclude Include="r_constants_cache.h">
+      <Filter>_Core\shaders</Filter>
+    </ClInclude>
+    <ClInclude Include="R_DStreams.h">
+      <Filter>_Core\shaders</Filter>
+    </ClInclude>
+    <ClInclude Include="ETextureParams.h">
+      <Filter>common</Filter>
+    </ClInclude>
+    <ClInclude Include="IRenderDetailModel.h">
+      <Filter>common</Filter>
+    </ClInclude>
+    <ClInclude Include="ScreenPostProcessTypes.h">
+      <Filter>common</Filter>
+    </ClInclude>
+    <ClInclude Include="xr_effgamma.h">
+      <Filter>common</Filter>
+    </ClInclude>
+    <ClInclude Include="SkeletonXVertRender.h">
+      <Filter>common\skeletons</Filter>
+    </ClInclude>
+    <ClInclude Include="KinematicAnimatedDefs.h">
+      <Filter>common\skeletons</Filter>
+    </ClInclude>
+    <ClInclude Include="OverlayAPI\DLSSWrapper.h">
+      <Filter>Wrappers</Filter>
+    </ClInclude>
+    <ClInclude Include="OverlayAPI\FSR2Wrapper.h">
+      <Filter>Wrappers</Filter>
+    </ClInclude>
+    <ClInclude Include="dxApplicationRender.h">
+      <Filter>dxInterfaceAPI</Filter>
+    </ClInclude>
+    <ClInclude Include="r_sun_cascades.h">
+      <Filter>_Core\render_core\sun_rain</Filter>
+    </ClInclude>
+    <ClInclude Include="R_sun_support.h">
+      <Filter>_Core\render_core\sun_rain</Filter>
+    </ClInclude>
+    <ClInclude Include="r__occlusion.h">
+      <Filter>_Core\render_core\occ</Filter>
+    </ClInclude>
+    <ClInclude Include="r__sector.h">
+      <Filter>_Core\render_core\occ</Filter>
+    </ClInclude>
+    <ClInclude Include="HudInitializer.h">
+      <Filter>_Core\render_core</Filter>
+    </ClInclude>
+    <ClInclude Include="BlenderGasMask.h">
+      <Filter>_Core\blender</Filter>
+    </ClInclude>
+    <ClInclude Include="BlenderGamma.h">
+      <Filter>_Core\blender</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="RenderDX11">
+      <UniqueIdentifier>{20216616-2912-4af1-aca7-6fec6d5d39ba}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="RenderDX11\3DFluid">
+      <UniqueIdentifier>{805a50c9-e273-477c-9f5a-fdc46e12ec42}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="RenderDX11\StateManager">
+      <UniqueIdentifier>{d23b9a2d-e667-4045-b033-752e6b477816}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="RenderDX11\Rain">
+      <UniqueIdentifier>{c4f79553-203b-411a-b80d-15d35b41bff8}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="dxInterfaceAPI">
+      <UniqueIdentifier>{13cedb74-027f-4ed1-ab94-f162f817ab32}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="common">
+      <UniqueIdentifier>{a60b9de8-3782-441d-8ccc-7558fa46cb83}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="kernel">
+      <UniqueIdentifier>{c8f0e305-8118-4d24-8efd-30823fa10105}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="_Core">
+      <UniqueIdentifier>{ee7b5251-7174-4b3e-b20e-bd65efd4dfd0}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="_Core\render_targets">
+      <UniqueIdentifier>{6196b821-ba5b-4d92-b12f-e8c510dd4874}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="_Core\render_core">
+      <UniqueIdentifier>{f5d98a73-9b1b-475a-b586-9e24c5861ba5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="_Core\details_manager">
+      <UniqueIdentifier>{c578d805-67cd-4b43-872a-3d186216944b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="_Core\lighting">
+      <UniqueIdentifier>{d3497747-aa0b-4b4b-b242-f0b6c75ef139}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="_Core\blender">
+      <UniqueIdentifier>{f46048c1-b4d2-464d-a072-3f6beae27f54}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="_Core\particles">
+      <UniqueIdentifier>{95b7f189-0a64-4432-91c5-71a0fc46d670}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="_Core\render_core\render_graphs">
+      <UniqueIdentifier>{06cf3138-570e-4a44-bfd6-8322e4ee41f7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="_Core\visuals">
+      <UniqueIdentifier>{213e01f0-5ef6-4c24-82ca-48133c8ddca4}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="_Core\hom">
+      <UniqueIdentifier>{eb52d1ad-8213-473b-bdad-4099ab8f4afa}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="common\skeletons">
+      <UniqueIdentifier>{cca55395-dd69-40e8-8802-86593c41ae56}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="common\du">
+      <UniqueIdentifier>{10f8e653-520e-486a-887f-d03e42d7922f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="common\backend">
+      <UniqueIdentifier>{17887eee-6251-4047-9648-3f4e4ebca242}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="common\RenderInclude">
+      <UniqueIdentifier>{ee650072-116f-428e-9894-ccced44ccfc0}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="_Core\shaders">
+      <UniqueIdentifier>{10adc902-bbaa-4243-aac0-4bd6ed76bc98}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Wrappers">
+      <UniqueIdentifier>{b353ddf1-7a99-42b2-94d2-60cd8db97b24}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="_Core\render_core\sun_rain">
+      <UniqueIdentifier>{325c4740-9c89-4a4e-a41a-c21c6a868a82}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="_Core\render_core\occ">
+      <UniqueIdentifier>{c1205d26-e91f-4ab4-80c2-1afbfb11a404}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="_Core\render_core\rendering_precalculation">
+      <UniqueIdentifier>{894fece4-549d-4f4d-a474-1b93ab341f0c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="_Core\render_core\optimize">
+      <UniqueIdentifier>{5fec2a58-dbad-4d39-97e3-c7d55abe5476}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

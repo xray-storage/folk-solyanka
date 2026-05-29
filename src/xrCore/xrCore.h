@@ -1,0 +1,189 @@
+#pragma once
+#	define MASTER_GOLD
+
+#pragma warning (disable : 4251 )		// object needs DLL interface
+#pragma warning (disable : 4201 )		// nonstandard extension used : nameless struct/union
+#pragma warning (disable : 4100 )		// unreferenced formal parameter
+#pragma warning (disable : 4127 )		// conditional expression is constant
+#pragma warning (disable : 4345 )
+#pragma warning (disable : 4714 )		// __forceinline not inlined
+#pragma warning (disable : 4189 )		//  local variable is initialized but not refenced
+#pragma warning (disable : 4512 )
+#pragma warning (disable : 4100 )		// unreferenced formal parameter
+#pragma warning (disable : 4702)
+#pragma warning (disable : 4530)
+#pragma warning (disable : 4996)
+
+// "release"
+#define _HAS_EXCEPTIONS		1	// STL
+#define XRAY_EXCEPTIONS		0	// XRAY
+
+#define _inline			inline
+#define __inline		inline
+#define IC				inline
+#define ICF				__forceinline			// !!! this should be used only in critical places found by PROFILER
+#define ICN				__declspec (noinline)	
+#define ALIGN(a)		__declspec(align(a))
+#define MODULE_NAME 	"xrCore.dll"
+#include "xrCore_platform.h"
+
+
+#ifdef XRCORE_EXPORTS				// no exceptions, export allocator and common stuff
+#define _STLP_DESIGNATED_DLL	1
+#define _STLP_USE_DECLSPEC		1
+#else
+#define _STLP_USE_DECLSPEC		1	// no exceptions, import allocator and common stuff
+#endif
+
+// Our headers
+#ifdef XRCORE_EXPORTS
+#	define XRCORE_API //__declspec(dllexport)
+#else 
+#	define XRCORE_API //__declspec(dllimport)
+#endif
+
+#   define  _CRT_SECURE_NO_WARNINGS
+
+
+#include <time.h>
+#include <sys\utime.h>
+// *** try to minimize code bloat of STLport
+
+// posix
+#include <stdio.h>
+#include <stdlib.h>
+#include <stdarg.h>
+#include <math.h>
+#include <string.h>
+
+// stl
+#include <typeinfo>
+#include <algorithm>
+#include <limits>
+#include <vector>
+#include <stack>
+#include <list>
+#include <set>
+#include <map>
+#include <xhash>
+#include <unordered_map>  
+#include <functional>     
+#include <string>
+
+
+
+// Engine
+#include "xr_delegate.h"
+#include "xrDebug.h"
+#include "vector.h"
+
+#include "clsid.h"
+#include "xrSyncronize.h"
+#include "xrMemory.h"
+
+#include "_stl_extensions.h"
+#include "xrsharedmem.h"
+#include "xrstring.h"
+#include "xr_resource.h"
+
+
+#include "xr_shared.h"
+#include "string_concatenations.h"
+
+// stl ext
+struct XRCORE_API xr_rtoken {
+    shared_str	name;
+    int	   	id;
+    xr_rtoken(LPCSTR _nm, int _id) { name = _nm; id = _id; }
+public:
+    void	rename(LPCSTR _nm) { name = _nm; }
+    bool	equal(LPCSTR _nm) { return (0 == xr_strcmp(*name, _nm)); }
+};
+
+#pragma pack (push,1)
+struct XRCORE_API xr_shortcut {
+    enum {
+        flShift = 0x20,
+        flCtrl = 0x40,
+        flAlt = 0x80,
+    };
+    union {
+        struct {
+            u8	 	key;
+            Flags8	ext;
+        };
+        u16		hotkey;
+    };
+    xr_shortcut(u8 k, BOOL a, BOOL c, BOOL s) :key(k) { ext.assign(u8((a ? flAlt : 0) | (c ? flCtrl : 0) | (s ? flShift : 0))); }
+    xr_shortcut() { ext.zero(); key = 0; }
+    bool		similar(const xr_shortcut& v)const { return ext.equal(v.ext) && (key == v.key); }
+};
+#pragma pack (pop)
+
+using RStringVec = xr_vector<shared_str>;
+using RStringVecIt = RStringVec::iterator;
+
+using RStringSet = xr_set<shared_str>;
+using RStringSetIt = RStringSet::iterator;
+
+using RTokenVec = xr_vector<xr_rtoken>;
+using RTokenVecIt = RTokenVec::iterator;
+
+#include "FS.h"
+#include "log.h"
+#include "xr_trims.h"
+#include "xr_ini.h"
+#include "LocatorAPI.h"
+#include "FileSystem.h"
+#include "FTimer.h"
+#include "fastdelegate.h"
+#include "intrusive_ptr.h"
+
+#include "net_utils.h"
+
+// destructor
+template <class T>
+class destructor
+{
+    T* ptr;
+public:
+    destructor(T* p) { ptr = p; }
+    ~destructor() { xr_delete(ptr); }
+    IC T& operator() ()
+    {
+        return *ptr;
+    }
+};
+
+// ********************************************** The Core definition
+class XRCORE_API xrCore
+{
+public:
+    string64    LocalIP;
+    string64	ApplicationName;
+    string_path	ApplicationPath;
+    string_path	WorkingPath;
+   
+    string64	UserName;
+    string64    UserLogin;
+    string64    UserPassword;
+
+    string64	Password;
+    string64	CompName;
+    string512	Params;
+    DWORD		dwFrame;
+
+public:
+    void		_initialize(LPCSTR ApplicationName, LogCallback cb = 0, BOOL init_fs = TRUE, LPCSTR fs_fname = 0);
+    void		_destroy();
+};
+
+//Borland class dll interface
+#define	_BCL			__stdcall	
+
+//Borland global function dll interface
+#define	_BGCL			__stdcall	
+
+
+extern XRCORE_API xrCore Core;
+ 

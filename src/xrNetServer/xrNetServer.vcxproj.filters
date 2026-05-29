@@ -1,0 +1,120 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <ClCompile Include="ip_filter.cpp" />
+    <ClCompile Include="NET_AuthCheck.cpp" />
+    <ClCompile Include="stdafx.cpp" />
+    <ClCompile Include="ip_address.cpp">
+      <Filter>BaseConnection\NET_Server</Filter>
+    </ClCompile>
+    <ClCompile Include="IBannedClient.cpp">
+      <Filter>BaseConnection\NET_Server</Filter>
+    </ClCompile>
+    <ClCompile Include="IClient.cpp">
+      <Filter>BaseConnection\NET_Server</Filter>
+    </ClCompile>
+    <ClCompile Include="INetQueue.cpp">
+      <Filter>BaseConnection\NET_Client</Filter>
+    </ClCompile>
+    <ClCompile Include="SteamNetServer.cpp">
+      <Filter>Steam</Filter>
+    </ClCompile>
+    <ClCompile Include="SteamNetClient.cpp">
+      <Filter>Steam</Filter>
+    </ClCompile>
+    <ClCompile Include="BaseClient.cpp">
+      <Filter>BaseConnection</Filter>
+    </ClCompile>
+    <ClCompile Include="BaseServer.cpp">
+      <Filter>BaseConnection</Filter>
+    </ClCompile>
+    <ClCompile Include="IClientStatistic.cpp">
+      <Filter>BaseConnection</Filter>
+    </ClCompile>
+    <ClCompile Include="NET_Common.cpp">
+      <Filter>BaseConnection\NET_Common</Filter>
+    </ClCompile>
+    <ClCompile Include="SteamMasterServer.cpp">
+      <Filter>Steam Master</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="ip_filter.h" />
+    <ClInclude Include="NET_AuthCheck.h" />
+    <ClInclude Include="NET_Messages.h" />
+    <ClInclude Include="NET_Shared.h" />
+    <ClInclude Include="stdafx.h" />
+    <ClInclude Include="ip_address.h">
+      <Filter>BaseConnection\NET_Server</Filter>
+    </ClInclude>
+    <ClInclude Include="IBannedClient.h">
+      <Filter>BaseConnection\NET_Server</Filter>
+    </ClInclude>
+    <ClInclude Include="IClient.h">
+      <Filter>BaseConnection\NET_Server</Filter>
+    </ClInclude>
+    <ClInclude Include="PlayersMonitor.h">
+      <Filter>BaseConnection\NET_Server</Filter>
+    </ClInclude>
+    <ClInclude Include="INetQueue.h">
+      <Filter>BaseConnection\NET_Client</Filter>
+    </ClInclude>
+    <ClInclude Include="dp_ids.h">
+      <Filter>BaseConnection\NET_Client</Filter>
+    </ClInclude>
+    <ClInclude Include="ClientConnectionOptions.h">
+      <Filter>BaseConnection\NET_Client</Filter>
+    </ClInclude>
+    <ClInclude Include="ServerConnectionOptions.h">
+      <Filter>BaseConnection\NET_Server</Filter>
+    </ClInclude>
+    <ClInclude Include="NET_Server.h">
+      <Filter>BaseConnection\NET_Server</Filter>
+    </ClInclude>
+    <ClInclude Include="NET_Client.h">
+      <Filter>BaseConnection\NET_Client</Filter>
+    </ClInclude>
+    <ClInclude Include="SteamNetServer.h">
+      <Filter>Steam</Filter>
+    </ClInclude>
+    <ClInclude Include="SteamNetClient.h">
+      <Filter>Steam</Filter>
+    </ClInclude>
+    <ClInclude Include="BaseClient.h">
+      <Filter>BaseConnection</Filter>
+    </ClInclude>
+    <ClInclude Include="BaseServer.h">
+      <Filter>BaseConnection</Filter>
+    </ClInclude>
+    <ClInclude Include="IClientStatistic.h">
+      <Filter>BaseConnection</Filter>
+    </ClInclude>
+    <ClInclude Include="NET_Common.h">
+      <Filter>BaseConnection\NET_Common</Filter>
+    </ClInclude>
+    <ClInclude Include="SteamMasterServer.h">
+      <Filter>Steam Master</Filter>
+    </ClInclude>
+    <ClInclude Include="access_tocken.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="Steam">
+      <UniqueIdentifier>{ba057ca3-3ddd-4030-a141-e40f3f06d4b9}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="BaseConnection">
+      <UniqueIdentifier>{efdc9fed-9931-4cf4-a5cf-1cb132a4d723}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="BaseConnection\NET_Server">
+      <UniqueIdentifier>{c34cc260-2a20-44a6-acc7-9f40d0f8342a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="BaseConnection\NET_Client">
+      <UniqueIdentifier>{e9d7a0f5-655c-4c81-b93c-cdb619930612}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="BaseConnection\NET_Common">
+      <UniqueIdentifier>{ee0e7768-4ae0-4edd-a790-3e37ce6778c4}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Steam Master">
+      <UniqueIdentifier>{d54f78db-8f2f-4e74-94fb-3f6d2438b8c6}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

@@ -1,0 +1,495 @@
+﻿#include "stdafx.h"
+#include "game_cl_base.h"
+#include "level.h"
+#include "GamePersistent.h"
+#include "UIGameCustom.h"
+#include "script_engine.h"
+#include "xr_Level_controller.h"
+#include "ui/UIMainIngameWnd.h"
+#include "UI/UIGameTutorial.h"
+#include "UI/UIMessagesWindow.h"
+#include "UI/UIDialogWnd.h"
+#include "string_table.h"
+#include "game_sv_mp_vote_flags.h"
+#include "game_cl_mp.h"
+
+EGameIDs ParseStringToGameType	(LPCSTR str);
+LPCSTR GameTypeToString			(EGameIDs gt, bool bShort);
+
+game_cl_GameState::game_cl_GameState()
+{
+	local_player				= createPlayerState(NULL);	//initializing account info
+
+	m_game_type_name			= 0;
+
+	shedule.t_min				= 5;
+	shedule.t_max				= 20;
+	m_game_ui_custom			= NULL;
+ 
+	Engine.Sheduler.Register(this, eTypeAlways);
+
+	m_u16VotingEnabled			= 0;
+	m_bServerControlHits		= true;
+	m_upgrade_manager = xr_new<inventory::upgrade::Manager>();
+}
+
+game_cl_GameState::~game_cl_GameState()
+{
+	PLAYERS_MAP_IT I	= players.begin();
+	for(;I!=players.end(); ++I)
+		xr_delete(I->second);
+	players.clear();
+
+	// shedule_unregister();
+ 	xr_delete(local_player);
+
+	xr_delete(m_upgrade_manager);
+}
+
+void	game_cl_GameState::net_import_GameTime		(NET_Packet& P)
+{
+	u64				GameTime;  P.r_u64(GameTime);
+	float			TimeFactor; P.r_float(TimeFactor);
+	u64				GameEnvironmentTime;   P.r_u64(GameEnvironmentTime); 
+	float			EnvironmentTimeFactor;  P.r_float(EnvironmentTimeFactor);
+
+	// se7kills : Блокируем применение времени от сервера  (WeatherEditor) 
+	// (Ибо когда меняем в редакторе происходит это локально (Если бы был хост тогда работало) )
+	if (CurrentEditing == 0)	
+	{
+		Level().SetGameTimeFactor(GameTime, TimeFactor);
+		Level().SetEnvironmentGameTimeFactor(GameEnvironmentTime, EnvironmentTimeFactor);
+	}
+	
+ 	if (!P.r_u8())		return;
+    
+	float wfx_time_temp;
+	P.r_float(wfx_time_temp);
+
+	shared_str cfg1, cfg2;
+	P.r_stringZ(cfg1); P.r_stringZ(cfg2);
+	shared_str descr1, descr2;
+	P.r_stringZ(descr1); P.r_stringZ(descr2);
+
+	float ex_1, ex_2;
+	P.r_float(ex_1); P.r_float(ex_2);
+	float ex_g1, ex_g2;
+	P.r_float(ex_g1); P.r_float(ex_g2);
+  
+	// se7kills : Блокируем применение Погоды от сервера (WeatherEditor) 
+	if (OnClient() && !g_dedicated_server && CurrentEditing == 0)
+	{
+  		if (!Device.Paused() && g_pGamePersistent)
+		{
+			g_pGamePersistent->Environment().wfx_time = wfx_time_temp;
+  			g_pGamePersistent->Environment().StartWeatherMP(cfg1, cfg2, descr1, descr2, ex_1, ex_2, ex_g1, ex_g2);
+		}
+	}
+ }
+
+struct not_exsiting_clients_deleter
+{
+	typedef buffer_vector<ClientID>	existing_clients_vector_t;
+	existing_clients_vector_t*	exist_clients;
+	game_PlayerState**			local_player;
+	ClientID*					client_id;
+	not_exsiting_clients_deleter(existing_clients_vector_t* exist, game_PlayerState** local_player, ClientID* client_id) :
+		exist_clients(exist), local_player(local_player), client_id(client_id)
+	{
+	}
+	//default copy constructor is right
+	bool operator()(game_cl_GameState::PLAYERS_MAP::value_type & value)
+	{
+		VERIFY(exist_clients);
+		existing_clients_vector_t::iterator tmp_iter = std::find(
+			exist_clients->begin(),
+			exist_clients->end(),
+			value.first	//key
+		);
+		
+		if (tmp_iter != exist_clients->end())	return false;
+		if ( *local_player == value.second )	return false;
+
+		xr_delete(value.second);
+		return true;
+	}
+}; //not_present_clients_deleter
+
+void	game_cl_GameState::net_import_state	(NET_Packet& P)
+{
+	// Generic
+	P.r_clientID	(local_svdpnid);
+	P.r_u32			((u32&)m_type);
+	
+	u16 ph;
+	P.r_u16			(ph);
+	
+	if(Phase()!=ph)
+		switch_Phase(ph);
+
+	P.r_s32			(m_round);
+	P.r_u32			(m_start_time);
+	m_u16VotingEnabled = u16(P.r_u8());
+	m_bServerControlHits = !!P.r_u8();	
+ 
+	// Players
+	u16	p_count;
+	P.r_u16			(p_count);
+	R_ASSERT		(p_count <= MAX_PLAYERS_COUNT);
+
+	buffer_vector<ClientID> valid_players( _alloca(sizeof(ClientID) * (p_count+1)), (p_count+1) );
+	
+	Msg("Imported PlayerStates | Players List: %u", p_count);
+
+
+	for (u16 p_it=0; p_it < p_count; ++p_it)
+	{
+		ClientID			ID;
+		P.r_clientID		(ID);
+		
+		game_PlayerState*   IP;
+		PLAYERS_MAP_IT I = players.find(ID);
+		if(I != players.end())
+		{
+			IP = I->second;
+			//***********************************************
+			u32 OldFlags = IP->flags__;
+			u8 OldVote = IP->m_bCurrentVoteAgreed;
+			//-----------------------------------------------
+			IP->net_Import(P);
+	
+			// ----------------------------------------------
+			if (OldVote != IP->m_bCurrentVoteAgreed)
+				OnPlayerVoted(IP);
+			//***********************************************
+			valid_players.push_back(ID);
+		}
+		else
+		{
+			if (ID == local_svdpnid)
+			{
+				Msg("* Skipping LocalPlayerState !");
+				game_PlayerState::skip_Import(P);	//this mean that local_player not created yet ..
+				continue;
+			}
+			
+			IP = createPlayerState	(&P);
+			players.insert			(mk_pair(ID,IP));
+			valid_players.push_back	(ID);
+		}
+	}
+	not_exsiting_clients_deleter	tmp_deleter(&valid_players, &local_player, &local_svdpnid);
+	
+	players.erase(
+		std::remove_if(
+			players.begin(),
+			players.end(),
+			tmp_deleter
+		),
+		players.end()
+	);
+
+	net_import_GameTime(P);
+}
+
+void	game_cl_GameState::net_import_update(NET_Packet& P)
+{
+	// Read
+	ClientID			ID;
+	P.r_clientID		(ID);
+
+	// Update
+	PLAYERS_MAP_IT I	= players.find(ID);
+	
+	if (players.end() != I)
+	{
+		game_PlayerState* IP		= I->second;
+ 		//***********************************************
+		u16 OldFlags = IP->flags__;
+		u8 OldVote = IP->m_bCurrentVoteAgreed;
+    		//-----------------------------------------------
+		IP->net_Import(P);
+		//-----------------------------------------------
+  		if (OldVote != IP->m_bCurrentVoteAgreed)
+			OnPlayerVoted(IP);
+ 	}
+	else
+	{
+		// if (OnClient())
+		// {
+		// 	Msg("Skip Update Client PS ! (Not Created?)");
+		// }
+
+		// updates can be delivered faster than guarantee packets
+		// that store GAME_EVENT_PLAYER_CONNECTED
+		game_PlayerState::skip_Import(P);
+	};
+
+	//Syncronize GameTime
+	net_import_GameTime (P);
+}
+
+void	game_cl_GameState::net_signal		(NET_Packet& P)
+{
+}
+
+void game_cl_GameState::TranslateGameMessage	(u32 msg, NET_Packet& P)
+{
+	CStringTable st;
+
+	string512 Text;
+	char	Color_Main[]	= "%c[255,192,192,192]";
+	LPSTR	Color_Teams[3]	= {"%c[255,255,240,190]", "%c[255,64,255,64]", "%c[255,64,64,255]"};
+
+	switch (msg)
+	{
+		case GAME_EVENT_PLAYER_CONNECTED:
+		{
+			ClientID newClientId;
+			P.r_clientID(newClientId);
+
+			game_PlayerState*	PS = NULL;
+
+			Msg("$ [PlayerState connect] Creating for client: %u", newClientId.value() );
+			if (newClientId == local_svdpnid)
+			{
+				Msg("* Updating [PlayerState]: LocalPlayer !");
+				PS = local_player;
+			}
+			else
+			{
+				PS = createPlayerState(&P);
+			}
+  			players.insert(mk_pair(newClientId, PS));
+
+			xr_sprintf(Text, "%s%s %s%s",Color_Teams[0],PS->getName(),Color_Main,*st.translate("mp_connected"));
+			if(CurrentGameUI())
+				CurrentGameUI()->CommonMessageOut(Text);
+
+			//---------------------------------------
+			Msg("[xrPlayerState] %s connected -> Updating PState", PS->getName());
+
+		}break;
+		
+		case GAME_EVENT_PLAYER_DISCONNECTED:
+		{
+			string64 PlayerName;
+			P.r_stringZ(PlayerName);
+
+			xr_sprintf(Text, "%s%s %s%s",Color_Teams[0],PlayerName,Color_Main,*st.translate("mp_disconnected"));
+			if(CurrentGameUI()) CurrentGameUI()->CommonMessageOut(Text);
+			//---------------------------------------
+			Msg("%s disconnected", PlayerName);
+		}break;
+	
+		case GAME_EVENT_PLAYER_ENTERED_GAME:
+		{
+			string64 PlayerName;
+			P.r_stringZ(PlayerName);
+
+			xr_sprintf(Text, "%s%s %s%s",Color_Teams[0],PlayerName,Color_Main,*st.translate("mp_entered_game"));
+			if(CurrentGameUI()) CurrentGameUI()->CommonMessageOut(Text);
+		}break;
+
+		case(GAME_EVENT_SEND_LEADERS_DATA):
+		{
+			if (!g_pGameLevel || !Level().game)
+				break;
+
+			if (game_cl_mp* game = smart_cast<game_cl_mp*>(&Game()))
+			{
+				u8 team = P.r_u8();
+
+				if (!game->community_cache_members[team].empty())
+					break;
+
+				u32 size = P.r_u32();
+
+				for (u32 i = 0; i < size; i++)
+				{
+					shared_str member_name;
+					P.r_stringZ(member_name);
+					game->community_cache_members[team].push_back(member_name);
+				}
+			}
+		}break;
+		
+		default:
+		{
+			R_ASSERT2(0,"Unknown Game Message");
+		}break;
+	};
+
+}
+
+void	game_cl_GameState::OnGameMessage	(NET_Packet& P)
+{
+	VERIFY	(this && &P);
+	u32 msg	;
+	P.r_u32	(msg);
+
+	TranslateGameMessage(msg, P);
+};
+
+game_PlayerState* game_cl_GameState::lookat_player()
+{
+	CObject* current_entity = Level().CurrentEntity();
+	if (current_entity)
+	{
+		return GetPlayerByGameID(current_entity->ID());
+	}
+	return NULL;
+}
+
+game_PlayerState* game_cl_GameState::GetPlayerByGameID(u32 GameID)
+{
+	for (auto pl : players)
+	{
+		game_PlayerState* P = pl.second;
+ 		if (P != nullptr && P->GameID == GameID)
+		{
+			return P;
+		}
+	};
+
+	return NULL;
+};
+
+game_PlayerState* game_cl_GameState::GetPlayerByOrderID		(u32 idx)
+{
+	PLAYERS_MAP_IT I = players.begin();
+	std::advance(I,idx);
+	game_PlayerState* ps = I->second;
+	return ps;
+}
+
+ClientID game_cl_GameState::GetClientIDByOrderID	(u32 idx)
+{
+	PLAYERS_MAP_IT I = players.begin();
+	std::advance(I,idx);
+	return I->first;
+}
+
+u16 game_cl_GameState::GetPlayerByClientID(ClientID id)
+{		
+	for (auto pl : players)
+	{	
+		if (pl.first == id)
+			return pl.second->GameID;
+	}
+
+	return 0;
+}
+
+void game_cl_GameState::shedule_Update		(u32 dt)
+{
+	ISheduled::shedule_Update	(dt);
+
+	if(!m_game_ui_custom)
+	{
+		if( CurrentGameUI() )
+			m_game_ui_custom = CurrentGameUI();
+	} 
+	//---------------------------------------
+	switch (Phase())
+	{
+	case GAME_PHASE_INPROGRESS:
+		{
+		}break;
+	default:
+		{
+		}break;
+	};
+};
+
+void game_cl_GameState::sv_GameEventGen(NET_Packet& P)
+{
+	P.w_begin	(M_EVENT);
+	P.w_u32		(Level().timeServer());
+	P.w_u16		( u16(GE_GAME_EVENT&0xffff) );
+	P.w_u16		(0);//dest==0
+}
+
+void	game_cl_GameState::sv_EventSend(NET_Packet& P)
+{
+	Level().Send(P,net_flags(TRUE,TRUE));
+}
+
+bool game_cl_GameState::OnKeyboardPress		(int dik)
+{
+	if(!local_player || local_player->IsSkip())
+		return true;
+	else
+		return false;
+}
+
+bool game_cl_GameState::OnKeyboardRelease	(int dik)
+{
+	if(!local_player || local_player->IsSkip())
+		return true;
+	else
+		return false;
+}
+
+void game_cl_GameState::u_EventGen(NET_Packet& P, u16 type, u16 dest)
+{
+	P.w_begin	(M_EVENT);
+	P.w_u32		(Level().timeServer());
+	P.w_u16		(type);
+	P.w_u16		(dest);
+}
+
+void game_cl_GameState::u_EventSend(NET_Packet& P)
+{
+	Level().Send(P,net_flags(TRUE,TRUE));
+}
+
+void				game_cl_GameState::OnSwitchPhase			(u32 old_phase, u32 new_phase)
+{
+	switch (old_phase)
+	{
+	case GAME_PHASE_INPROGRESS:
+		{
+		}break;
+	default:
+		{
+		}break;
+	};
+
+	switch (new_phase)
+	{
+		case GAME_PHASE_INPROGRESS:
+			{
+ 			}break;
+		default:
+			{
+			}break;
+	}	
+}
+
+void game_cl_GameState::SendPickUpEvent(u16 ID_who, u16 ID_what)
+{
+	CObject* O		= Level().Objects.net_Find	(ID_what);
+	Level().m_feel_deny.feel_touch_deny			(O, 1000);
+
+	NET_Packet		P;
+	u_EventGen		(P,GE_OWNERSHIP_TAKE, ID_who);
+	P.w_u16			(ID_what);
+	u_EventSend		(P);
+};
+
+void game_cl_GameState::set_type_name(LPCSTR s)	
+{ 
+	EGameIDs gid =			ParseStringToGameType	(s);
+	m_game_type_name		= GameTypeToString		(gid, false); 
+	if(OnClient())
+	{
+		xr_strcpy					(g_pGamePersistent->m_game_params.m_game_type, m_game_type_name.c_str());
+		g_pGamePersistent->OnGameStart();
+	}
+};
+
+void game_cl_GameState::OnConnected()
+{
+	m_game_ui_custom	= CurrentGameUI();
+}

@@ -1,0 +1,654 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="ASAN_DEDICATED|x64">
+      <Configuration>ASAN_DEDICATED</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="DX11_ASAN|x64">
+      <Configuration>DX11_ASAN</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <RootNamespace>xrRender_R4</RootNamespace>
+    <Keyword>Win32Proj</Keyword>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+    <ProjectGuid>{F8E02514-0D48-4920-8147-EFA6F312A1C1}</ProjectGuid>
+    <ProjectName>xrRender_IXRay</ProjectName>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <PlatformToolset>v143</PlatformToolset>
+    <CharacterSet>MultiByte</CharacterSet>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <EnableASAN>false</EnableASAN>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='ASAN_DEDICATED|x64'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <PlatformToolset>v143</PlatformToolset>
+    <CharacterSet>MultiByte</CharacterSet>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <EnableASAN>true</EnableASAN>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='DX11_ASAN|x64'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <PlatformToolset>v143</PlatformToolset>
+    <CharacterSet>MultiByte</CharacterSet>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <EnableASAN>true</EnableASAN>
+  </PropertyGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+    <Import Project="$(VCTargetsPath)Microsoft.CPP.UpgradeFromVC71.props" />
+    <Import Project="..\..\xray.props" />
+  </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='ASAN_DEDICATED|x64'" Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+    <Import Project="$(VCTargetsPath)Microsoft.CPP.UpgradeFromVC71.props" />
+    <Import Project="..\..\xray.props" />
+  </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='DX11_ASAN|x64'" Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+    <Import Project="$(VCTargetsPath)Microsoft.CPP.UpgradeFromVC71.props" />
+    <Import Project="..\..\xray.props" />
+  </ImportGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <LinkIncremental>false</LinkIncremental>
+    <ExternalIncludePath>.\;$(ExternalIncludePath)</ExternalIncludePath>
+    <TargetName>$(ProjectName)</TargetName>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='ASAN_DEDICATED|x64'">
+    <LinkIncremental>false</LinkIncremental>
+    <ExternalIncludePath>.\;$(ExternalIncludePath)</ExternalIncludePath>
+    <TargetName>$(ProjectName)</TargetName>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='DX11_ASAN|x64'">
+    <LinkIncremental>false</LinkIncremental>
+    <ExternalIncludePath>.\;$(ExternalIncludePath)</ExternalIncludePath>
+    <TargetName>$(ProjectName)</TargetName>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <Optimization>MaxSpeed</Optimization>
+      <InlineFunctionExpansion>AnySuitable</InlineFunctionExpansion>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <FavorSizeOrSpeed>Speed</FavorSizeOrSpeed>
+      <OmitFramePointers>true</OmitFramePointers>
+      <EnableFiberSafeOptimizations>true</EnableFiberSafeOptimizations>
+      <WholeProgramOptimization>false</WholeProgramOptimization>
+      <AdditionalIncludeDirectories>../../../sdk/include/;$(SolutionDir)3rd party/imgui;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>USE_DX11;WIN32;NDEBUG;_WINDOWS;_USRDLL;XRRENDER_R4_EXPORTS;_SECURE_SCL=0;COOP_DLL;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
+      <BufferSecurityCheck>true</BufferSecurityCheck>
+      <EnableEnhancedInstructionSet>NotSet</EnableEnhancedInstructionSet>
+      <FloatingPointModel>Fast</FloatingPointModel>
+      <ForceConformanceInForLoopScope>true</ForceConformanceInForLoopScope>
+      <RuntimeTypeInfo>true</RuntimeTypeInfo>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <PrecompiledHeaderOutputFile>$(IntDir)$(ProjectName).pch</PrecompiledHeaderOutputFile>
+      <AssemblerOutput>
+      </AssemblerOutput>
+      <AssemblerListingLocation>$(IntDir)</AssemblerListingLocation>
+      <ObjectFileName>$(IntDir)</ObjectFileName>
+      <ProgramDataBaseFileName>$(IntDir)</ProgramDataBaseFileName>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+      <SDLCheck>true</SDLCheck>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <ExceptionHandling>Sync</ExceptionHandling>
+      <EnableParallelCodeGeneration>false</EnableParallelCodeGeneration>
+      <DisableSpecificWarnings>4995;4996;%(DisableSpecificWarnings)</DisableSpecificWarnings>
+      <StringPooling>true</StringPooling>
+      <SmallerTypeCheck>false</SmallerTypeCheck>
+      <BasicRuntimeChecks>Default</BasicRuntimeChecks>
+      <MinimalRebuild>false</MinimalRebuild>
+    </ClCompile>
+    <Link>
+      <AdditionalDependencies>xrScripts.lib;dxguid.lib;d3dx11.lib;D3DCompiler.lib;d3d11.lib;dxgi.lib;nvapi.lib;dxerr.lib;d3d10.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <GenerateDebugInformation>false</GenerateDebugInformation>
+      <ProgramDatabaseFile>$(OutDir)$(ProjectName).pdb</ProgramDatabaseFile>
+      <GenerateMapFile>false</GenerateMapFile>
+      <MapFileName>
+      </MapFileName>
+      <SubSystem>NotSet</SubSystem>
+      <LargeAddressAware>true</LargeAddressAware>
+      <OptimizeReferences>true</OptimizeReferences>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <LinkTimeCodeGeneration>UseLinkTimeCodeGeneration</LinkTimeCodeGeneration>
+      <RandomizedBaseAddress>false</RandomizedBaseAddress>
+      <DataExecutionPrevention>
+      </DataExecutionPrevention>
+      <ImageHasSafeExceptionHandlers>false</ImageHasSafeExceptionHandlers>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='ASAN_DEDICATED|x64'">
+    <ClCompile>
+      <Optimization>MaxSpeed</Optimization>
+      <InlineFunctionExpansion>AnySuitable</InlineFunctionExpansion>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <FavorSizeOrSpeed>Speed</FavorSizeOrSpeed>
+      <OmitFramePointers>true</OmitFramePointers>
+      <EnableFiberSafeOptimizations>true</EnableFiberSafeOptimizations>
+      <WholeProgramOptimization>false</WholeProgramOptimization>
+      <AdditionalIncludeDirectories>../../../sdk/include/;$(SolutionDir)3rd party/imgui;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>USE_DX11;WIN32;NDEBUG;_WINDOWS;_USRDLL;XRRENDER_R4_EXPORTS;_SECURE_SCL=0;COOP_DLL;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
+      <BufferSecurityCheck>true</BufferSecurityCheck>
+      <EnableEnhancedInstructionSet>NotSet</EnableEnhancedInstructionSet>
+      <FloatingPointModel>Fast</FloatingPointModel>
+      <ForceConformanceInForLoopScope>true</ForceConformanceInForLoopScope>
+      <RuntimeTypeInfo>true</RuntimeTypeInfo>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <PrecompiledHeaderOutputFile>$(IntDir)$(ProjectName).pch</PrecompiledHeaderOutputFile>
+      <AssemblerOutput>
+      </AssemblerOutput>
+      <AssemblerListingLocation>$(IntDir)</AssemblerListingLocation>
+      <ObjectFileName>$(IntDir)</ObjectFileName>
+      <ProgramDataBaseFileName>$(IntDir)</ProgramDataBaseFileName>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+      <SDLCheck>true</SDLCheck>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <ExceptionHandling>Sync</ExceptionHandling>
+      <EnableParallelCodeGeneration>false</EnableParallelCodeGeneration>
+      <DisableSpecificWarnings>4995;4996;%(DisableSpecificWarnings)</DisableSpecificWarnings>
+      <StringPooling>true</StringPooling>
+      <SmallerTypeCheck>false</SmallerTypeCheck>
+      <BasicRuntimeChecks>Default</BasicRuntimeChecks>
+      <MinimalRebuild>false</MinimalRebuild>
+    </ClCompile>
+    <Link>
+      <AdditionalDependencies>xrScripts.lib;dxguid.lib;d3dx11.lib;D3DCompiler.lib;d3d11.lib;dxgi.lib;nvapi.lib;dxerr.lib;d3d10.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <GenerateDebugInformation>false</GenerateDebugInformation>
+      <ProgramDatabaseFile>$(OutDir)$(ProjectName).pdb</ProgramDatabaseFile>
+      <GenerateMapFile>false</GenerateMapFile>
+      <MapFileName>
+      </MapFileName>
+      <SubSystem>NotSet</SubSystem>
+      <LargeAddressAware>true</LargeAddressAware>
+      <OptimizeReferences>true</OptimizeReferences>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <LinkTimeCodeGeneration>UseLinkTimeCodeGeneration</LinkTimeCodeGeneration>
+      <RandomizedBaseAddress>false</RandomizedBaseAddress>
+      <DataExecutionPrevention>
+      </DataExecutionPrevention>
+      <ImageHasSafeExceptionHandlers>false</ImageHasSafeExceptionHandlers>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='DX11_ASAN|x64'">
+    <ClCompile>
+      <Optimization>MaxSpeed</Optimization>
+      <InlineFunctionExpansion>AnySuitable</InlineFunctionExpansion>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <FavorSizeOrSpeed>Speed</FavorSizeOrSpeed>
+      <OmitFramePointers>true</OmitFramePointers>
+      <EnableFiberSafeOptimizations>true</EnableFiberSafeOptimizations>
+      <WholeProgramOptimization>false</WholeProgramOptimization>
+      <AdditionalIncludeDirectories>../../../sdk/include/;$(SolutionDir)3rd party/imgui;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>USE_DX11;WIN32;NDEBUG;_WINDOWS;_USRDLL;XRRENDER_R4_EXPORTS;_SECURE_SCL=0;COOP_DLL;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
+      <BufferSecurityCheck>true</BufferSecurityCheck>
+      <EnableEnhancedInstructionSet>NotSet</EnableEnhancedInstructionSet>
+      <FloatingPointModel>Fast</FloatingPointModel>
+      <ForceConformanceInForLoopScope>true</ForceConformanceInForLoopScope>
+      <RuntimeTypeInfo>true</RuntimeTypeInfo>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <PrecompiledHeaderOutputFile>$(IntDir)$(ProjectName).pch</PrecompiledHeaderOutputFile>
+      <AssemblerOutput>
+      </AssemblerOutput>
+      <AssemblerListingLocation>$(IntDir)</AssemblerListingLocation>
+      <ObjectFileName>$(IntDir)</ObjectFileName>
+      <ProgramDataBaseFileName>$(IntDir)</ProgramDataBaseFileName>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+      <SDLCheck>true</SDLCheck>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <ExceptionHandling>Sync</ExceptionHandling>
+      <EnableParallelCodeGeneration>false</EnableParallelCodeGeneration>
+      <DisableSpecificWarnings>4995;4996;%(DisableSpecificWarnings)</DisableSpecificWarnings>
+      <StringPooling>true</StringPooling>
+      <SmallerTypeCheck>false</SmallerTypeCheck>
+      <BasicRuntimeChecks>Default</BasicRuntimeChecks>
+      <MinimalRebuild>false</MinimalRebuild>
+    </ClCompile>
+    <Link>
+      <AdditionalDependencies>xrScripts.lib;dxguid.lib;d3dx11.lib;D3DCompiler.lib;d3d11.lib;dxgi.lib;nvapi.lib;dxerr.lib;d3d10.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <GenerateDebugInformation>false</GenerateDebugInformation>
+      <ProgramDatabaseFile>$(OutDir)$(ProjectName).pdb</ProgramDatabaseFile>
+      <GenerateMapFile>false</GenerateMapFile>
+      <MapFileName>
+      </MapFileName>
+      <SubSystem>NotSet</SubSystem>
+      <LargeAddressAware>true</LargeAddressAware>
+      <OptimizeReferences>true</OptimizeReferences>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <LinkTimeCodeGeneration>UseLinkTimeCodeGeneration</LinkTimeCodeGeneration>
+      <RandomizedBaseAddress>false</RandomizedBaseAddress>
+      <DataExecutionPrevention>
+      </DataExecutionPrevention>
+      <ImageHasSafeExceptionHandlers>false</ImageHasSafeExceptionHandlers>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <!-- Includes (API) -->
+    <!-- ALL FILES INCLUDE -->
+    <ClInclude Include="..\..\Include\xrRender\animation_blend.h" />
+    <ClInclude Include="..\..\Include\xrRender\animation_motion.h" />
+    <ClInclude Include="..\..\Include\xrRender\ApplicationRender.h" />
+    <ClInclude Include="..\..\Include\xrRender\ConsoleRender.h" />
+    <ClInclude Include="..\..\Include\xrRender\DebugRender.h" />
+    <ClInclude Include="..\..\Include\xrRender\DebugShader.h" />
+    <ClInclude Include="..\..\Include\xrRender\DrawUtils.h" />
+    <ClInclude Include="..\..\Include\xrRender\EnvironmentRender.h" />
+    <ClInclude Include="..\..\Include\xrRender\FactoryPtr.h" />
+    <ClInclude Include="..\..\Include\xrRender\FontRender.h" />
+    <ClInclude Include="..\..\Include\xrRender\Kinematics.h" />
+    <ClInclude Include="..\..\Include\xrRender\KinematicsAnimated.h" />
+    <ClInclude Include="..\..\Include\xrRender\LensFlareRender.h" />
+    <ClInclude Include="..\..\Include\xrRender\ObjectSpaceRender.h" />
+    <ClInclude Include="..\..\Include\xrRender\ParticleCustom.h" />
+    <ClInclude Include="..\..\Include\xrRender\particles_systems_library_interface.hpp" />
+    <ClInclude Include="..\..\Include\xrRender\RainRender.h" />
+    <ClInclude Include="..\..\Include\xrRender\RenderDetailModel.h" />
+    <ClInclude Include="..\..\Include\xrRender\RenderDeviceRender.h" />
+    <ClInclude Include="..\..\Include\xrRender\RenderFactory.h" />
+    <ClInclude Include="..\..\Include\xrRender\RenderVisual.h" />
+    <ClInclude Include="..\..\Include\xrRender\StatGraphRender.h" />
+    <ClInclude Include="..\..\Include\xrRender\StatsRender.h" />
+    <ClInclude Include="..\..\Include\xrRender\ThunderboltDescRender.h" />
+    <ClInclude Include="..\..\Include\xrRender\ThunderboltRender.h" />
+    <ClInclude Include="..\..\Include\xrRender\UIRender.h" />
+    <ClInclude Include="..\..\Include\xrRender\UISequenceVideoItem.h" />
+    <ClInclude Include="..\..\Include\xrRender\UIShader.h" />
+    <ClInclude Include="..\..\Include\xrRender\WallMarkArray.h" />
+    <ClInclude Include="Animation.h" />
+    <ClInclude Include="AnimationKeyCalculate.h" />
+    <ClInclude Include="BlenderGamma.h" />
+    <ClInclude Include="BlenderGasMask.h" />
+    <ClInclude Include="blenders\Blender.h" />
+    <ClInclude Include="blenders\Blender_CLSID.h" />
+    <ClInclude Include="blenders\Blender_Recorder.h" />
+    <ClInclude Include="blender_bloom_build.h" />
+    <ClInclude Include="Blender_BmmD.h" />
+    <ClInclude Include="blender_cas.h" />
+    <ClInclude Include="blender_combine.h" />
+    <ClInclude Include="blender_deffer_aref.h" />
+    <ClInclude Include="blender_deffer_flat.h" />
+    <ClInclude Include="blender_deffer_model.h" />
+    <ClInclude Include="Blender_detail_still.h" />
+    <ClInclude Include="Blender_Editor_Selection.h" />
+    <ClInclude Include="Blender_Editor_Wire.h" />
+    <ClInclude Include="blender_fxaa.h" />
+    <ClInclude Include="blender_gtao.h" />
+    <ClInclude Include="blender_light_direct.h" />
+    <ClInclude Include="blender_light_mask.h" />
+    <ClInclude Include="blender_light_occq.h" />
+    <ClInclude Include="blender_light_point.h" />
+    <ClInclude Include="blender_light_reflected.h" />
+    <ClInclude Include="blender_light_spot.h" />
+    <ClInclude Include="Blender_Lm(EbB).h" />
+    <ClInclude Include="blender_luminance.h" />
+    <ClInclude Include="Blender_Model_EbB.h" />
+    <ClInclude Include="Blender_Particle.h" />
+    <ClInclude Include="blender_scale.h" />
+    <ClInclude Include="blender_screen_postprocess.h" />
+    <ClInclude Include="Blender_Screen_SET.h" />
+    <ClInclude Include="blender_smaa.h" />
+    <ClInclude Include="blender_ssao.h" />
+    <ClInclude Include="blender_taa.h" />
+    <ClInclude Include="Blender_tree.h" />
+    <ClInclude Include="cl_intersect.h" />
+    <ClInclude Include="ColorMapManager.h" />
+    <ClInclude Include="D3DUtils.h" />
+    <ClInclude Include="DetailFormat.h" />
+    <ClInclude Include="DetailManager.h" />
+    <ClInclude Include="DetailModel.h" />
+    <ClInclude Include="du_box.h" />
+    <ClInclude Include="du_cone.h" />
+    <ClInclude Include="du_cylinder.h" />
+    <ClInclude Include="du_sphere.h" />
+    <ClInclude Include="du_sphere_part.h" />
+    <ClInclude Include="dxApplicationRender.h" />
+    <ClInclude Include="dxDebugRender.h" />
+    <ClInclude Include="dxEnvironmentRender.h" />
+    <ClInclude Include="dxFontRender.h" />
+    <ClInclude Include="dxHashHelper.h" />
+    <ClInclude Include="dxLensFlareRender.h" />
+    <ClInclude Include="dxObjectSpaceRender.h" />
+    <ClInclude Include="dxParticleCustom.h" />
+    <ClInclude Include="dxRainRender.h" />
+    <ClInclude Include="dxRenderDeviceRender.h" />
+    <ClInclude Include="dxRenderFactory.h" />
+    <ClInclude Include="dxStatGraphRender.h" />
+    <ClInclude Include="dxStatsRender.h" />
+    <ClInclude Include="dxThunderboltDescRender.h" />
+    <ClInclude Include="dxThunderboltRender.h" />
+    <ClInclude Include="dxUIRender.h" />
+    <ClInclude Include="dxUISequenceVideoItem.h" />
+    <ClInclude Include="dxUIShader.h" />
+    <ClInclude Include="dxWallMarkArray.h" />
+    <ClInclude Include="ETextureParams.h" />
+    <ClInclude Include="FBasicVisual.h" />
+    <ClInclude Include="FHierrarhyVisual.h" />
+    <ClInclude Include="FLOD.h" />
+    <ClInclude Include="FProgressive.h" />
+    <ClInclude Include="FSkinned.h" />
+    <ClInclude Include="FTreeVisual.h" />
+    <ClInclude Include="FVF.h" />
+    <ClInclude Include="FVisual.h" />
+    <ClInclude Include="HOM.h" />
+    <ClInclude Include="HudInitializer.h" />
+    <ClInclude Include="HW.h" />
+    <ClInclude Include="HWCaps.h" />
+    <ClInclude Include="IRenderDetailModel.h" />
+    <ClInclude Include="KinematicAnimatedDefs.h" />
+    <ClInclude Include="light.h" />
+    <ClInclude Include="LightTrack.h" />
+    <ClInclude Include="Light_DB.h" />
+    <ClInclude Include="Light_Package.h" />
+    <ClInclude Include="light_smapvis.h" />
+    <ClInclude Include="ModelPool.h" />
+    <ClInclude Include="occRasterizer.h" />
+    <ClInclude Include="OverlayAPI\DLSSWrapper.h" />
+    <ClInclude Include="OverlayAPI\FSR2Wrapper.h" />
+    <ClInclude Include="ParticleEffect.h" />
+    <ClInclude Include="ParticleEffectDef.h" />
+    <ClInclude Include="ParticleGroup.h" />
+    <ClInclude Include="PSLibrary.h" />
+    <ClInclude Include="QueryHelper.h" />
+    <ClInclude Include="r4.h" />
+    <ClInclude Include="r4_rendertarget.h" />
+    <ClInclude Include="r4_rendertarget_wallmarks.h" />
+    <ClInclude Include="ResourceManager.h" />
+    <ClInclude Include="R_Backend.h" />
+    <ClInclude Include="R_Backend_hemi.h" />
+    <ClInclude Include="R_Backend_LOD.h" />
+    <ClInclude Include="R_Backend_Runtime.h" />
+    <ClInclude Include="R_Backend_tree.h" />
+    <ClInclude Include="R_Backend_xform.h" />
+    <ClInclude Include="r_constants.h" />
+    <ClInclude Include="r_constants_cache.h" />
+    <ClInclude Include="R_DStreams.h" />
+    <ClInclude Include="r_sun_cascades.h" />
+    <ClInclude Include="R_sun_support.h" />
+    <ClInclude Include="r__dsgraph_structure.h" />
+    <ClInclude Include="r__dsgraph_types.h" />
+    <ClInclude Include="r__occlusion.h" />
+    <ClInclude Include="r__sector.h" />
+    <ClInclude Include="r__types.h" />
+    <ClInclude Include="ScreenPostProcessTypes.h" />
+    <ClInclude Include="Shader.h" />
+    <ClInclude Include="ShaderResourceTraits.h" />
+    <ClInclude Include="SH_Atomic.h" />
+    <ClInclude Include="SH_Constant.h" />
+    <ClInclude Include="SH_Matrix.h" />
+    <ClInclude Include="SH_RT.h" />
+    <ClInclude Include="SH_Texture.h" />
+    <ClInclude Include="SkeletonAnimated.h" />
+    <ClInclude Include="SkeletonCustom.h" />
+    <ClInclude Include="SkeletonX.h" />
+    <ClInclude Include="SkeletonXVertRender.h" />
+    <ClInclude Include="SMAP_Allocator.h" />
+    <ClInclude Include="stats_manager.h" />
+    <ClInclude Include="stdafx.h" />
+    <ClInclude Include="TextureDescrManager.h" />
+    <ClInclude Include="tga.h" />
+    <ClInclude Include="tss.h" />
+    <ClInclude Include="tss_def.h" />
+    <ClInclude Include="uber_deffer.h" />
+    <ClInclude Include="VertexCache.h" />
+    <ClInclude Include="WallmarksEngine.h" />
+    <ClInclude Include="xrRenderDX10\3DFluid\dx103DFluidBlenders.h" />
+    <ClInclude Include="xrRenderDX10\3DFluid\dx103DFluidData.h" />
+    <ClInclude Include="xrRenderDX10\3DFluid\dx103DFluidEmitters.h" />
+    <ClInclude Include="xrRenderDX10\3DFluid\dx103DFluidGrid.h" />
+    <ClInclude Include="xrRenderDX10\3DFluid\dx103DFluidManager.h" />
+    <ClInclude Include="xrRenderDX10\3DFluid\dx103DFluidObstacles.h" />
+    <ClInclude Include="xrRenderDX10\3DFluid\dx103DFluidRenderer.h" />
+    <ClInclude Include="xrRenderDX10\3DFluid\dx103DFluidVolume.h" />
+    <ClInclude Include="xrRenderDX10\DX10 Rain\dx10RainBlender.h" />
+    <ClInclude Include="xrRenderDX10\dx10BufferUtils.h" />
+    <ClInclude Include="xrRenderDX10\dx10ConstantBuffer.h" />
+    <ClInclude Include="xrRenderDX10\dx10ConstantBuffer_impl.h" />
+    <ClInclude Include="xrRenderDX10\dx10R_Backend_Runtime.h" />
+    <ClInclude Include="xrRenderDX10\dx10r_constants_cache.h" />
+    <ClInclude Include="xrRenderDX10\dx10StateUtils.h" />
+    <ClInclude Include="xrRenderDX10\dx10TextureUtils.h" />
+    <ClInclude Include="xrRenderDX10\DXCommonTypes.h" />
+    <ClInclude Include="xrRenderDX10\DxgiFormat.h" />
+    <ClInclude Include="xrRenderDX10\StateManager\dx10SamplerStateCache.h" />
+    <ClInclude Include="xrRenderDX10\StateManager\dx10ShaderResourceStateCache.h" />
+    <ClInclude Include="xrRenderDX10\StateManager\dx10State.h" />
+    <ClInclude Include="xrRenderDX10\StateManager\dx10StateCache.h" />
+    <ClInclude Include="xrRenderDX10\StateManager\dx10StateCacheImpl.h" />
+    <ClInclude Include="xrRenderDX10\StateManager\dx10StateManager.h" />
+    <ClInclude Include="xrRender_console.h" />
+    <ClInclude Include="xr_effgamma.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- CPP Root Directory -->
+    <ClCompile Include="..\..\xrEngine\ai_script_lua_debug.cpp" />
+    <ClCompile Include="..\..\xrEngine\ai_script_lua_extension.cpp" />
+    <ClCompile Include="Animation.cpp" />
+    <ClCompile Include="BlenderGamma.cpp" />
+    <ClCompile Include="BlenderGasMask.cpp" />
+    <ClCompile Include="blenders\Blender.cpp" />
+    <ClCompile Include="blenders\Blender_Palette.cpp" />
+    <ClCompile Include="blenders\Blender_Recorder.cpp" />
+    <ClCompile Include="blender_bloom_build.cpp" />
+    <ClCompile Include="Blender_BmmD.cpp" />
+    <ClCompile Include="blender_cas.cpp" />
+    <ClCompile Include="blender_combine.cpp" />
+    <ClCompile Include="blender_deffer_aref.cpp" />
+    <ClCompile Include="blender_deffer_flat.cpp" />
+    <ClCompile Include="blender_deffer_model.cpp" />
+    <ClCompile Include="Blender_detail_still.cpp" />
+    <ClCompile Include="Blender_Editor_Selection.cpp" />
+    <ClCompile Include="Blender_Editor_Wire.cpp" />
+    <ClCompile Include="blender_fxaa.cpp" />
+    <ClCompile Include="blender_gtao.cpp" />
+    <ClCompile Include="blender_light_direct.cpp" />
+    <ClCompile Include="blender_light_mask.cpp" />
+    <ClCompile Include="blender_light_occq.cpp" />
+    <ClCompile Include="blender_light_point.cpp" />
+    <ClCompile Include="blender_light_reflected.cpp" />
+    <ClCompile Include="blender_light_spot.cpp" />
+    <ClCompile Include="Blender_Lm(EbB).cpp" />
+    <ClCompile Include="blender_luminance.cpp" />
+    <ClCompile Include="Blender_Model_EbB.cpp" />
+    <ClCompile Include="Blender_Particle.cpp" />
+    <ClCompile Include="Blender_Recorder_R2.cpp" />
+    <ClCompile Include="Blender_Recorder_StandartBinding.cpp" />
+    <ClCompile Include="blender_scale.cpp" />
+    <ClCompile Include="blender_screen_postprocess.cpp" />
+    <ClCompile Include="Blender_Screen_SET.cpp" />
+    <ClCompile Include="blender_smaa.cpp" />
+    <ClCompile Include="blender_ssao.cpp" />
+    <ClCompile Include="blender_taa.cpp" />
+    <ClCompile Include="Blender_tree.cpp" />
+    <ClCompile Include="ColorMapManager.cpp" />
+    <ClCompile Include="D3DUtils.cpp" />
+    <ClCompile Include="DetailManager.cpp" />
+    <ClCompile Include="DetailManager_CACHE.cpp" />
+    <ClCompile Include="DetailManager_Decompress.cpp" />
+    <ClCompile Include="DetailManager_VS.cpp" />
+    <ClCompile Include="DetailModel.cpp" />
+    <ClCompile Include="du_box.cpp" />
+    <ClCompile Include="du_cone.cpp" />
+    <ClCompile Include="du_cylinder.cpp" />
+    <ClCompile Include="du_sphere.cpp" />
+    <ClCompile Include="du_sphere_part.cpp" />
+    <ClCompile Include="dxApplicationRender.cpp" />
+    <ClCompile Include="dxDebugRender.cpp" />
+    <ClCompile Include="dxEnvironmentRender.cpp" />
+    <ClCompile Include="dxFontRender.cpp" />
+    <ClCompile Include="dxHashHelper.cpp" />
+    <ClCompile Include="dxLensFlareRender.cpp" />
+    <ClCompile Include="dxObjectSpaceRender.cpp" />
+    <ClCompile Include="dxRainRender.cpp" />
+    <ClCompile Include="dxRenderDeviceRender.cpp" />
+    <ClCompile Include="dxRenderFactory.cpp" />
+    <ClCompile Include="dxStatGraphRender.cpp" />
+    <ClCompile Include="dxStatsRender.cpp" />
+    <ClCompile Include="dxThunderboltDescRender.cpp" />
+    <ClCompile Include="dxThunderboltRender.cpp" />
+    <ClCompile Include="dxUIRender.cpp" />
+    <ClCompile Include="dxUISequenceVideoItem.cpp" />
+    <ClCompile Include="dxUIShader.cpp" />
+    <ClCompile Include="dxWallMarkArray.cpp" />
+    <ClCompile Include="EntryPoint.cpp" />
+    <ClCompile Include="ETextureParams.cpp" />
+    <ClCompile Include="FBasicVisual.cpp" />
+    <ClCompile Include="FHierrarhyVisual.cpp" />
+    <ClCompile Include="FLOD.cpp" />
+    <ClCompile Include="FProgressive.cpp" />
+    <ClCompile Include="FSkinned.cpp" />
+    <ClCompile Include="FTreeVisual.cpp" />
+    <ClCompile Include="FVisual.cpp" />
+    <ClCompile Include="HOM.cpp" />
+    <ClCompile Include="HWCaps.cpp" />
+    <ClCompile Include="light.cpp" />
+    <ClCompile Include="lights_render.cpp" />
+    <ClCompile Include="LightTrack.cpp" />
+    <ClCompile Include="Light_DB.cpp" />
+    <ClCompile Include="Light_Package.cpp" />
+    <ClCompile Include="light_smapvis.cpp" />
+    <ClCompile Include="light_vis.cpp" />
+    <ClCompile Include="ModelPool.cpp" />
+    <ClCompile Include="occRasterizer.cpp" />
+    <ClCompile Include="occRasterizer_core.cpp" />
+    <ClCompile Include="OverlayAPI\DLSSWrapper.cpp" />
+    <ClCompile Include="OverlayAPI\FSR2Wrapper.cpp" />
+    <ClCompile Include="ParticleEffect.cpp" />
+    <ClCompile Include="ParticleEffectDef.cpp" />
+    <ClCompile Include="ParticleGroup.cpp" />
+    <ClCompile Include="ParticleGroupDef.cpp" />
+    <ClCompile Include="ParticlesGroupItem.cpp" />
+    <ClCompile Include="PSLibrary.cpp" />
+    <ClCompile Include="r4_shaders_loader.cpp" />
+    <ClCompile Include="r4_loader.cpp" />
+    <ClCompile Include="r4_rendertarget.cpp" />
+    <ClCompile Include="r4_rendertarget_accum_direct.cpp" />
+    <ClCompile Include="r4_rendertarget_accum_omnipart_geom.cpp" />
+    <ClCompile Include="r4_rendertarget_accum_point.cpp" />
+    <ClCompile Include="r4_rendertarget_accum_point_geom.cpp" />
+    <ClCompile Include="r4_rendertarget_accum_reflected.cpp" />
+    <ClCompile Include="r4_rendertarget_accum_spot.cpp" />
+    <ClCompile Include="r4_rendertarget_accum_spot_geom.cpp" />
+    <ClCompile Include="r4_rendertarget_draw_rain.cpp" />
+    <ClCompile Include="r4_rendertarget_draw_volume.cpp" />
+    <ClCompile Include="r4_rendertarget_enable_scissor.cpp" />
+    <ClCompile Include="r4_rendertarget_phase_accumulator.cpp" />
+    <ClCompile Include="r4_rendertarget_phase_bloom.cpp" />
+    <ClCompile Include="r4_rendertarget_phase_cas.cpp" />
+    <ClCompile Include="r4_rendertarget_phase_combine.cpp" />
+    <ClCompile Include="r4_rendertarget_phase_dlss.cpp" />
+    <ClCompile Include="r4_rendertarget_phase_fsr.cpp" />
+    <ClCompile Include="r4_rendertarget_phase_fxaa.cpp" />
+    <ClCompile Include="r4_rendertarget_phase_gtao.cpp" />
+    <ClCompile Include="r4_rendertarget_phase_luminance.cpp" />
+    <ClCompile Include="r4_rendertarget_phase_occq.cpp" />
+    <ClCompile Include="r4_rendertarget_phase_PP.cpp" />
+    <ClCompile Include="r4_rendertarget_phase_puddles.cpp" />
+    <ClCompile Include="r4_rendertarget_phase_rain.cpp" />
+    <ClCompile Include="r4_rendertarget_phase_scale.cpp" />
+    <ClCompile Include="r4_rendertarget_phase_scene.cpp" />
+    <ClCompile Include="r4_rendertarget_phase_screen_postprocess.cpp" />
+    <ClCompile Include="r4_rendertarget_phase_smaa.cpp" />
+    <ClCompile Include="r4_rendertarget_phase_smap_D.cpp" />
+    <ClCompile Include="r4_rendertarget_phase_smap_S.cpp" />
+    <ClCompile Include="r4_rendertarget_phase_ssao.cpp" />
+    <ClCompile Include="r4_rendertarget_phase_taa.cpp" />
+    <ClCompile Include="r4_render_main.cpp" />
+    <ClCompile Include="r4_R_rain.cpp" />
+    <ClCompile Include="r4_R_render.cpp" />
+    <ClCompile Include="RenderScreenshot.cpp" />
+    <ClCompile Include="RenderTargetPhaseGamma.cpp" />
+    <ClCompile Include="ResourceManager.cpp" />
+    <ClCompile Include="ResourceManager_Loader.cpp" />
+    <ClCompile Include="ResourceManager_Reset.cpp" />
+    <ClCompile Include="R_Backend.cpp" />
+    <ClCompile Include="R_Backend_DBG.cpp" />
+    <ClCompile Include="R_Backend_hemi.cpp" />
+    <ClCompile Include="R_Backend_LOD.cpp" />
+    <ClCompile Include="R_Backend_Runtime.cpp" />
+    <ClCompile Include="R_Backend_tree.cpp" />
+    <ClCompile Include="R_Backend_xform.cpp" />
+    <ClCompile Include="R_calculate.cpp" />
+    <ClCompile Include="r_constants.cpp" />
+    <ClCompile Include="R_DStreams.cpp" />
+    <ClCompile Include="R_sun.cpp" />
+    <ClCompile Include="r__blenders.cpp" />
+    <ClCompile Include="r__dsgraph_build.cpp" />
+    <ClCompile Include="r__dsgraph_render.cpp" />
+    <ClCompile Include="r__dsgraph_render_lods.cpp" />
+    <ClCompile Include="r__occlusion.cpp" />
+    <ClCompile Include="r__dsgraph_optimize.cpp" />
+    <ClCompile Include="r__sector.cpp" />
+    <ClCompile Include="r__sector_detect.cpp" />
+    <ClCompile Include="r__sector_traversal.cpp" />
+    <ClCompile Include="Shader.cpp" />
+    <ClCompile Include="SH_Atomic.cpp" />
+    <ClCompile Include="SH_Constant.cpp" />
+    <ClCompile Include="SH_Matrix.cpp" />
+    <ClCompile Include="SkeletonAnimated.cpp" />
+    <ClCompile Include="SkeletonCustom.cpp" />
+    <ClCompile Include="SkeletonRigid.cpp" />
+    <ClCompile Include="SkeletonX.cpp" />
+    <ClCompile Include="stats_manager.cpp" />
+    <!-- FILES -->
+    <ClCompile Include="stdafx.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Create</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='ASAN_DEDICATED|x64'">Create</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='DX11_ASAN|x64'">Create</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="TextureDescrManager.cpp" />
+    <ClCompile Include="tga.cpp" />
+    <ClCompile Include="tss_def.cpp" />
+    <ClCompile Include="uber_deffer.cpp" />
+    <ClCompile Include="VertexCache.cpp" />
+    <ClCompile Include="WallmarksEngine.cpp" />
+    <ClCompile Include="xrRenderDX10\3DFluid\dx103DFluidBlenders.cpp" />
+    <ClCompile Include="xrRenderDX10\3DFluid\dx103DFluidData.cpp" />
+    <ClCompile Include="xrRenderDX10\3DFluid\dx103DFluidEmitters.cpp" />
+    <ClCompile Include="xrRenderDX10\3DFluid\dx103DFluidGrid.cpp" />
+    <ClCompile Include="xrRenderDX10\3DFluid\dx103DFluidManager.cpp" />
+    <ClCompile Include="xrRenderDX10\3DFluid\dx103DFluidObstacles.cpp" />
+    <ClCompile Include="xrRenderDX10\3DFluid\dx103DFluidRenderer.cpp" />
+    <ClCompile Include="xrRenderDX10\3DFluid\dx103DFluidVolume.cpp" />
+    <ClCompile Include="xrRenderDX10\Blender_Recorder_R3.cpp" />
+    <ClCompile Include="xrRenderDX10\DX10 Rain\dx10RainBlender.cpp" />
+    <ClCompile Include="xrRenderDX10\dx10BufferUtils.cpp" />
+    <ClCompile Include="xrRenderDX10\dx10ConstantBuffer.cpp" />
+    <ClCompile Include="xrRenderDX10\dx10DetailManager_VS.cpp" />
+    <ClCompile Include="xrRenderDX10\dx10r_constants.cpp" />
+    <ClCompile Include="xrRenderDX10\dx10r_constants_cache.cpp" />
+    <ClCompile Include="xrRenderDX10\dx10StateUtils.cpp" />
+    <ClCompile Include="xrRenderDX10\dx10TextureUtils.cpp" />
+    <ClCompile Include="xrRenderDX10\dx11HW.cpp" />
+    <ClCompile Include="xrRenderDX10\dx11HWCaps.cpp" />
+    <ClCompile Include="xrRenderDX10\dx11RenderScreenshot.cpp" />
+    <ClCompile Include="xrRenderDX10\dx11ResourceManager_Resources.cpp" />
+    <ClCompile Include="xrRenderDX10\dx11ResourceManager_Scripting.cpp" />
+    <ClCompile Include="xrRenderDX10\dx11SH_RT.cpp" />
+    <ClCompile Include="xrRenderDX10\dx11SH_Texture.cpp" />
+    <ClCompile Include="xrRenderDX10\dx11Texture.cpp" />
+    <ClCompile Include="xrRenderDX10\StateManager\dx10SamplerStateCache.cpp" />
+    <ClCompile Include="xrRenderDX10\StateManager\dx10ShaderResourceStateCache.cpp" />
+    <ClCompile Include="xrRenderDX10\StateManager\dx10State.cpp" />
+    <ClCompile Include="xrRenderDX10\StateManager\dx10StateCache.cpp" />
+    <ClCompile Include="xrRenderDX10\StateManager\dx10StateManager.cpp" />
+    <ClCompile Include="xrRender_console.cpp" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>

@@ -1,0 +1,230 @@
+﻿#include "stdafx.h"
+#include "game_sv_roleplay.h"
+#include "clsid_game.h"
+#include "Level.h"
+
+game_sv_roleplay::game_sv_roleplay()
+{
+	if (g_dedicated_server)
+		m_type = eGameIDRolePlay;
+	else
+		R_ASSERT("НЕ Возвможно запустить сервер с клиента");
+}
+
+game_sv_roleplay::~game_sv_roleplay()
+{
+}
+
+void game_sv_roleplay::Create(shared_str & options)
+{
+	inherited::Create(options);
+	LoadSettings();
+}
+
+void game_sv_roleplay::LoadSettings()
+{
+	string4096 items_str;
+	string256 item_name;
+	string32 sect;
+
+	m_teamSettings.clear();
+
+	m_uTeamCount = (u8)READ_IF_EXISTS(pSettings, r_u32, "roleplay_settings", "team_count", 0);
+
+	for (u8 team_index = 1; team_index < m_uTeamCount + 1; team_index++)
+	{
+		xr_sprintf(sect, "roleplay_team_%d", team_index);
+
+		s32 money = pSettings->r_s32(sect, "start_money");
+		m_teamSettings[team_index].StartMoney = money;
+
+		xr_strcpy(items_str, pSettings->r_string(sect, "start_items"));
+		u32 count = _GetItemCount(items_str);
+		for (u32 t = 0; t < count; ++t)
+		{
+			_GetItem(items_str, t, item_name);
+			m_teamSettings[team_index].StartItems.push_back(item_name);
+		};
+
+		xr_strcpy(items_str, pSettings->r_string(sect, "default_items"));
+		count = _GetItemCount(items_str);
+		for (u32 t = 0; t < count; ++t)
+		{
+			_GetItem(items_str, t, item_name);
+			m_teamSettings[team_index].DefaultItems.push_back(item_name);
+		};
+	}
+}
+
+void game_sv_roleplay::OnEvent(NET_Packet & tNetPacket, u16 type, u32 time, ClientID sender)
+{
+	inherited::OnEvent(tNetPacket, type, time, sender);
+}
+
+void game_sv_roleplay::OnPlayerSelectTeam(NET_Packet& P, ClientID sender)
+{
+	s16 team = P.r_s16();
+	game_PlayerState*	ps = get_id(sender);
+
+	if (!ps) return;
+	if (ps->team == team) return;
+
+	// set team for player
+	ps->team = u8(team & 0x00ff);
+
+	KillPlayer(sender, ps->GameID);
+	RespawnPlayer(sender, true);
+	
+	xrClientData*	xrCData = (xrClientData*)m_server->ID_to_client(sender);
+	if (!xrCData) return;
+	CSE_ALifeCreatureActor*  pA = smart_cast<CSE_ALifeCreatureActor*>(xrCData->owner);
+	if (!pA) return;
+
+	if (m_teamSettings.count(ps->team) == 0) return;
+
+	auto teamSettings = m_teamSettings[ps->team];
+
+	// spawn start items
+	for (auto &item : teamSettings.StartItems)
+	{
+		SpawnItemToActor(pA->ID, item.c_str());
+	}
+
+	// set start money
+	ps->money_for_round = teamSettings.StartMoney;
+	ps->resetFlag(GAME_PLAYER_MP_SAVETEAM);
+
+	signal_Syncronize();
+}
+
+void game_sv_roleplay::OnPlayerReady(ClientID id_who)
+{
+	// process GAME_EVENT_PLAYER_READY
+	inherited::OnPlayerReady(id_who);
+}
+
+void game_sv_roleplay::RespawnPlayer(ClientID id_who, bool NoSpectator)
+{
+	inherited::RespawnPlayer(id_who, NoSpectator);
+
+	xrClientData*	xrCData = (xrClientData*)m_server->ID_to_client(id_who);
+	if (!xrCData) return;
+
+	game_PlayerState*	ps = xrCData->ps;
+	if (!ps) return;
+
+	CSE_ALifeCreatureActor	*pA = smart_cast<CSE_ALifeCreatureActor*>(xrCData->owner);
+	if (!pA) return;
+	
+//	SpawnItemToActor(pA->ID, "mp_players_rukzak");
+
+	auto DisconnectIfNotCommunityMember = [&](ClientID client_id, bool leader = false)
+		{
+			IClient* tmp_client = Level().Server->GetClientByID(client_id.value());
+
+			if (tmp_client && (tmp_client != Level().Server->GetServerClient()))
+			{
+				Msg("Disconnecting : client %u", client_id.value());
+
+				xrClientData* tmpxrclient = static_cast<xrClientData*>(tmp_client);
+				if (!tmpxrclient->m_admin_rights.m_has_admin_rights)
+				{
+					Level().Server->DisconnectClient(tmp_client, !leader ? "you_isnot_community_member" : "you_isnot_community_leader");
+				}
+				else
+				{
+					Msg("! Can't disconnect client with admin rights %u", client_id.value());
+				}
+			}
+			else
+			{
+				Msg("! Can't disconnect client %u", client_id.value());
+			}
+		};
+
+	if (!ps->is_leader)
+	{
+		if (!sv_community_cache_members[ps->team].empty())
+		{
+			bool is_member = false;
+			for (auto& members : sv_community_cache_members[ps->team])
+			{
+				if (!xr_strcmp(members.c_str(), ps->m_player_password.c_str()))
+				{
+					is_member = true;
+					break;
+				}
+			}
+
+			if (!is_member)
+			{
+				shared_str login = ps->getPlayerLogin(), pass = ps->m_player_password.c_str();
+				u8 to_team = 8;
+				DisconnectIfNotCommunityMember(xrCData->ID);
+				ChangeTeamJson(login.c_str(), pass.c_str(), to_team);
+			}
+		}
+		else if (ps->team != 8)
+		{
+			shared_str login = ps->getPlayerLogin(), pass = ps->m_player_password.c_str();
+			u8 to_team = 8;
+			DisconnectIfNotCommunityMember(xrCData->ID);
+			ChangeTeamJson(login.c_str(), pass.c_str(), to_team);
+		}
+	}
+	else if (ps->team_leading != u8(-1) && ps->team_leading != ps->team)
+	{
+		shared_str login = ps->getPlayerLogin(), pass = ps->m_player_password.c_str();
+		u8 to_team = ps->team_leading;
+		DisconnectIfNotCommunityMember(xrCData->ID, true);
+		ChangeTeamJson(login.c_str(), pass.c_str(), to_team);
+	}
+
+	if (m_teamSettings.count(ps->team) == 0) return;
+
+	auto teamSettings = m_teamSettings[ps->team];
+	for (auto &item : teamSettings.DefaultItems)
+	{
+		SpawnItemToActor(pA->ID, item.c_str());
+	}
+}
+
+BOOL game_sv_roleplay::OnTouch(u16 eid_who, u16 eid_what, BOOL bForced)
+{
+	CSE_ActorMP *e_who = smart_cast<CSE_ActorMP*>(m_server->ID_to_entity(eid_who));
+	if (!e_who)
+		return TRUE;
+
+	CSE_Abstract *e_entity = m_server->ID_to_entity(eid_what);
+	if (!e_entity)
+		return FALSE;
+
+	// pick up players bag
+	if (e_entity->m_tClassID == CLSID_OBJECT_PLAYERS_BAG)
+	{
+	//	return OnTouchPlayersBag(e_who, e_entity);
+	}
+
+//	Msg("On Touch eid_who(%u) eid_what(%u)", eid_who, eid_what);
+	return TRUE;
+}
+
+void game_sv_roleplay::OnDetach(u16 eid_who, u16 eid_what)
+{
+	CSE_ActorMP *e_who = smart_cast<CSE_ActorMP*>(m_server->ID_to_entity(eid_who));
+	if (!e_who)
+		return;
+
+	CSE_Abstract *e_entity = m_server->ID_to_entity(eid_what);
+	if (!e_entity)
+		return;
+	
+	// drop players bag
+	if (e_entity->m_tClassID == CLSID_OBJECT_PLAYERS_BAG)
+	{
+	//	OnDetachPlayersBag(e_who, e_entity);
+	}
+
+//	Msg("On OnDetach eid_who(%u) eid_what(%u)", eid_who, eid_what);
+}
+ 

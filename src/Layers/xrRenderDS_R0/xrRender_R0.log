@@ -1,0 +1,37 @@
+﻿cl : командная строка  warning D9035: использование параметра "Zc:forScope-" нежелательно, он будет удален в следующих выпусках
+  stdafx.cpp
+cl : командная строка  warning D9035: использование параметра "Zc:forScope-" нежелательно, он будет удален в следующих выпусках
+cl : командная строка  warning D9035: использование параметра "Zc:forScope-" нежелательно, он будет удален в следующих выпусках
+cl : командная строка  warning D9035: использование параметра "Zc:forScope-" нежелательно, он будет удален в следующих выпусках
+cl : командная строка  warning D9035: использование параметра "Zc:forScope-" нежелательно, он будет удален в следующих выпусках
+cl : командная строка  warning D9035: использование параметра "Zc:forScope-" нежелательно, он будет удален в следующих выпусках
+  XRayDUInterface.cpp
+  XRayRenderFactory.cpp
+  XRayRenderInterface.cpp
+  XRayRenderDeviceRender.cpp
+  XRayEnvironmentRender.cpp
+  XRayFlareRender.cpp
+  XRayLensFlareRender.cpp
+  XRayRainRender.cpp
+  XRayThunderboltDescRender.cpp
+  XRayThunderboltRender.cpp
+  XRayFontRender.cpp
+  XRayUIRender.cpp
+  XRayUISequenceVideoItem.cpp
+  XRayWallMarkArray.cpp
+  Animation.cpp
+  XRayFHierrarhyVisual.cpp
+  XRayFLOD.cpp
+  XRayFProgressive.cpp
+  XRayFSkinned.cpp
+  XRayFVisual.cpp
+  XRayKinematics.cpp
+  XRayKinematicsAnimated.cpp
+  XRayModelPool.cpp
+  XRayRenderVisual.cpp
+  F:\Documents\github\DEAD_EDGE_ENGINE_REPO\src\Layers\xrRenderDS_R0\Visual\XRayKinematics.cpp(35) :  TODO :   "container is created in stack!"
+  F:\Documents\github\DEAD_EDGE_ENGINE_REPO\src\Layers\xrRenderDS_R0\Visual\XRayKinematics.cpp(39) :  TODO :   "container is created in stack!"
+  XRaySkeletonX.cpp
+  XRayTreeVisual.cpp
+  XRayRender.cpp
+  xrRender_R0.vcxproj -> F:\Documents\github\DEAD_EDGE_ENGINE_REPO\binaries\x64\Release\xrRender_DS0.lib
